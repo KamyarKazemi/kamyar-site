@@ -213,7 +213,7 @@ export function Work() {
 
   return (
     <section className="sec" id="work" ref={root}>
-      <SectionHead note={t.work.note} title={t.work.title} />
+      <SectionHead note={t.work.note} title={t.work.title} aside={t.work.aside} />
       <ul className="strip" aria-label={t.work.title}>
         {items.map((item, i) => (
           <li className="card" key={item.id}>

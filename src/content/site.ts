@@ -32,7 +32,8 @@ export interface Copy {
   about: { note: string; title: string; lead: string; body: string[]; stackNote: string; stack: string };
   /** each service: what it is, one plain line of what you get, and what the work actually involves */
   services: { note: string; title: string; items: { label: string; motto: string; detail: string }[] };
-  work: { note: string; title: string; items: WorkItem[]; caseStudy: { note: string; title: string; teaser: string; go: string } };
+  /** `aside`: a typed note beside the title; the component puts a :-) in front of it */
+  work: { note: string; title: string; aside: string; items: WorkItem[]; caseStudy: { note: string; title: string; teaser: string; go: string } };
   /** `price`: prices are not listed; they are asked for on Telegram, straight to him */
   terms: { note: string; title: string; price: { note: string; title: string; body: string; button: string } };
   contact: { label: string; title: string; note: string; telegram: string; email: string; instagram: string; github: string };
@@ -113,6 +114,7 @@ export const copy: Record<Lang, Copy> = {
     work: {
       note: 'WORK',
       title: 'حرف نه، نمونه کار',
+      aside: 'پستامو تو پیج اینستاگرامم هم ببین؛ لینکش پایین صفحه‌ست.',
       items: [
         { ...media.intro, title: 'ویدیوی معرفی', kind: 'ریلز', alt: 'کاور ویدیوی معرفی کامیار' },
         { ...media.cafe, title: 'لاته دارچین', kind: 'پوستر', alt: 'پوستر لاته دارچین' },
@@ -180,6 +182,7 @@ export const copy: Record<Lang, Copy> = {
     work: {
       note: 'WORK',
       title: 'Less talk, more work',
+      aside: 'Also check my Instagram page for my posts. The link is at the bottom.',
       items: [
         { ...media.intro, title: 'Intro film', kind: 'Reel', alt: 'Cover of the intro film' },
         { ...media.cafe, title: 'Cinnamon latte', kind: 'Poster', alt: 'Cinnamon latte poster' },

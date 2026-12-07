@@ -6,11 +6,17 @@ import { StickerTitle } from './StickerTitle';
 
 const HEAD = 'clamp(52px, 7.6vw, 112px)';
 
-export function SectionHead({ note, title }: { note: string; title: string }) {
+export function SectionHead({ note, title, aside }: { note: string; title: string; aside?: string }) {
   return (
     <div className="sec__head">
       <p className="note rise">{note}</p>
-      <StickerTitle size={HEAD}>{title}</StickerTitle>
+      {aside ? (
+        <div className="sec__row">
+          <StickerTitle size={HEAD}>{title}</StickerTitle>
+          {/* the smiley is set left to right so a Persian line cannot mirror it into a frown */}
+          <p className="sec__aside rise"><span className="sec__smile" dir="ltr">:-)</span> {aside}</p>
+        </div>
+      ) : <StickerTitle size={HEAD}>{title}</StickerTitle>}
     </div>
   );
 }

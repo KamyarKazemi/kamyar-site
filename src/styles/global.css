@@ -170,6 +170,10 @@ a { color: inherit; transition: color .15s; }
 .hero__floor::after { content: ''; position: absolute; inset: auto 0 -1px; height: 36px; pointer-events: none; background: #d2d1cc var(--wall) 0 0 / 1024px; -webkit-mask: url('/tex/edge.svg') 320px 0 / 1600px 36px repeat-x; mask: url('/tex/edge.svg') 320px 0 / 1600px 36px repeat-x; }
 .sec--floor { background-color: #f2eee5; background-image: linear-gradient(90deg, rgb(24 22 20 / .13) 2px, transparent 2px), linear-gradient(0deg, rgb(24 22 20 / .09) 2px, transparent 2px), var(--wall); background-size: 80px 80px, 80px 80px, 1024px; background-blend-mode: normal, normal, multiply; }
 .sec__head { display: grid; justify-items: start; gap: 4px; margin-bottom: clamp(32px, 4vw, 56px); }
+/* a typed note beside the title, sitting on its baseline; it drops under the title when the line runs out of room */
+.sec__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px clamp(20px, 3vw, 44px); }
+.sec__aside { max-width: 30ch; padding-bottom: .5em; font-weight: 600; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.6; }
+.sec__smile { display: inline-block; margin-inline-end: .3em; font: 700 1.15em / 1 var(--typed); color: var(--red); unicode-bidi: isolate; }
 
 /* About is a page to read: a margin column for the title and the stack, kept in view while you read, and one column of text at a
    reading measure with a red margin rule, like the ruled sheet */
