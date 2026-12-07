@@ -58,7 +58,7 @@ export const links = {
   email: 'kamiyarkazemii@gmail.com',
 };
 
-export const stack = ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'GSAP', 'Git', 'Vite', 'WordPress', 'HyperFrames', 'Claude', 'Adobe Creative Cloud'];
+export const stack = ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'GSAP', 'Git', 'Vite', 'WordPress', 'HyperFrames', 'Claude', 'n8n', 'Adobe Creative Cloud'];
 
 const media = {
   intro: { id: 'intro', image: '/work/intro.webp', video: '/work/intro.mp4', ratio: 9 / 16 },
@@ -90,11 +90,11 @@ export const copy: Record<Lang, Copy> = {
       title: 'درباره',
       lead: 'سلام. من کامیارم؛ گیمر، ادیتور، فرانت‌اند دولوپر و موشن دیزاینر.',
       body: [
-        'بیش از دو ساله تو یه استارتاپ تو شیراز *همه‌ی همین نقش‌ها* رو انجام می‌دم. بعضی از کارام تحت NDA هستن، پس نمی‌تونم نشونشون بدم.',
+        'دو سال هست که در کارخانه نوآوری و فناوری شیراز به عنوان فرانت اند دولوپر فعالیت می کنم. بعضی از کارام تحت NDA هستن، پس نمی‌تونم نشونشون بدم.',
         'تو وب با *ری‌اکت، تایپ‌اسکریپت، Tailwind، GSAP و وردپرس* کار می‌کنم، تو ویدیو با *نرم‌افزارای ادوبی و HyperFrames*، و *Claude* هم جزو ابزارای هر روزمه.',
         'هر کاری تحویل می‌دم سعی می‌کنم هم خلاقانه باشه هم بهینه؛ از طراحی تا لحظه‌ای که دیپلوی می‌شه و لایو می‌ره. نمی‌خوام فقط سایت بسازم، می‌خوام *یه تجربه* بسازم؛ هرچند این به خیلی چیزا بستگی داره، مثل بودجه و نوع همکاری، که نمونه‌ش رو تو عطاری ناجی می‌بینی.',
         'به جزئیات حساسم، ددلاین برام مهمه و ارتباطم شفافه؛ از اول تا آخر پروژه می‌دونی کار به کجا رسیده. عاشق یاد گرفتنم و همیشه دنبال راه بهتری برای انجام کارم.',
-        'سطح انگلیسیم *C2* هست و روون صحبت می‌کنم، و سرپرستی تیم مارکتینگ یه استودیوی بازی‌سازی تو آمریکای شمالی هم تو کارنامه‌مه. دارم فنی و حرفه‌ای می‌خونم و خرداد ۱۴۰۶ فارغ‌التحصیل می‌شم.',
+        'سطح انگلیسیم *C2* هست و روون صحبت می‌کنم.',
       ],
       stackNote: 'STACK',
       stack: 'چیزایی که واقعاً باهاشون کار می‌کنم، نه لیست هر چیزی که یه بار بازش کردم.',
@@ -103,7 +103,7 @@ export const copy: Record<Lang, Copy> = {
       note: 'SERVICES',
       title: 'چی می‌سازم؟',
       items: [
-        { label: 'ادیت ریلز و ویدیو', motto: 'طوری که تا آخر دیده بشه', detail: 'کات، ریتم، زیرنویس، صدا و رنگ؛ از فوتیج خام تا ریلزی که آماده‌ی انتشاره. سه ثانیه‌ی اول طوری ساخته می‌شه که مخاطب رد نشه، و بقیه طوری چیده می‌شه که تا آخر بمونه.' },
+        { label: 'ادیت ریلز و ویدیو', motto: 'طوری که تا آخر دیده بشه', detail: 'کات، ریتم، زیرنویس، صدا و رنگ؛ از فوتیج خام تا ریلزی که آماده‌ی انتشاره. هوک طوری ساخته میشه که مخاطب رد نشه، و بقیه طوری چیده می‌شه که تا آخر بمونه.' },
         { label: 'موشن گرافیک و کاور', motto: 'با هویت خودت', detail: 'تیتر متحرک، اینفوگرافیک، اینترو و کاور پست، با رنگ و فونت و حس برند خودت؛ تا پیجت از دور شناخته بشه و هر پست ادامه‌ی پست قبلی باشه.' },
         { label: 'برنامه محتوا، کپشن و استوری', motto: 'انتشار منظم', detail: 'تقویم محتوای ماهانه، ایده‌ی ریلز، کپشن و استوری‌های روزانه. از قبل معلومه چی و کی منتشر می‌شه، و پیج هیچ‌وقت ساکت نمی‌مونه.' },
         { label: 'سایت و اپ', motto: 'سفارش و پرداخت آنلاین، بدون نیاز به پیام دادن', detail: 'فروشگاه آنلاین، سایت معرفی یا وب‌اپ، با سفارش و پرداخت آنلاین، سرعت بالا و سئو؛ تا مشتری بدون پیام دادن و منتظر جواب موندن خرید کنه. وردپرس برای شروع سریع، ری‌اکت برای کار اختصاصی.' },
@@ -157,11 +157,11 @@ export const copy: Record<Lang, Copy> = {
       title: 'About',
       lead: 'Hi, I’m Kamyar: a gamer, editor, front-end developer and motion designer.',
       body: [
-        'For more than two years I’ve worked at a startup in Shiraz in *all of these roles*. Some of that work is under NDA, so I can’t show it.',
+        'For two years I’ve been working as a front-end developer at the Shiraz Innovation and Technology Factory. Some of that work is under NDA, so I can’t show it.',
         'On the web I work with *React, TypeScript, Tailwind, GSAP and WordPress*; for video, *Adobe apps and HyperFrames*; and *Claude* is one of my everyday tools.',
         'Whatever I deliver, I try to make it creative and optimized, from the design to the moment it’s deployed and goes live. I don’t want to just make websites; I want to make *experiences*. How far that goes depends on a lot of things, like the budget and the kind of collaboration, as the Atarinaji case shows.',
         'I care about the details, I take deadlines seriously and I keep communication clear, so you always know where the project stands. I love learning, and I’m always looking for a better way to do the work.',
-        'My English is *C2* and I speak it fluently, and I’ve headed the marketing team of a game studio in North America. I’m studying at a technical and vocational school and graduate in June 2027.',
+        'My English is *C2* and I speak it fluently.',
       ],
       stackNote: 'STACK',
       stack: 'What I actually reach for. Not a list of everything I have opened once.',
@@ -170,7 +170,7 @@ export const copy: Record<Lang, Copy> = {
       note: 'SERVICES',
       title: 'What I make',
       items: [
-        { label: 'Reels and video editing', motto: 'Cut so people watch to the end', detail: 'Cutting, pacing, subtitles, sound and colour: from raw footage to a reel that is ready to post. The first three seconds are built to stop the scroll, the rest is paced to keep people watching.' },
+        { label: 'Reels and video editing', motto: 'Cut so people watch to the end', detail: 'Cutting, pacing, subtitles, sound and colour: from raw footage to a reel that is ready to post. The hook is built to stop the scroll, the rest is paced to keep people watching.' },
         { label: 'Motion graphics and covers', motto: 'In your own identity', detail: 'Animated titles, infographics, intros and post covers in your brand’s colours, type and tone, so your page is recognisable at a glance and every post belongs with the last.' },
         { label: 'Content plans, captions and stories', motto: 'Published on schedule', detail: 'A monthly content calendar, reel ideas, captions and daily stories. You know in advance what goes out and when, and the page never goes quiet.' },
         { label: 'Websites and apps', motto: 'Online ordering and payment, no messaging needed', detail: 'Online stores, company sites and web apps with online ordering and payment, speed and SEO, so customers can buy without messaging you and waiting for a reply. WordPress for a quick start, React for custom work.' },
