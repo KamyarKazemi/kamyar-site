@@ -120,7 +120,7 @@ export const copy: Record<Lang, Copy> = {
         { ...media.toolbox, title: 'جعبه‌ابزار', kind: 'گرید نه‌تایی', alt: 'گرید نه‌تایی جعبه‌ابزار' },
         { ...media.okala, title: 'اوکالا', kind: 'کانسپت اپ', alt: 'پوستر کانسپت اپ اوکالا' },
       ],
-      caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'عطاری ناجی', teaser: 'فروشگاهی که بدون دستمزد ساختم، در ازای ۴۰٪ سود هر فروش آنلاین؛ و حالا صفحه‌ی اول گوگله.', go: 'بخون' },
+      caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'عطاری ناجی', teaser: 'فروشگاهی که بدون دستمزد ساختم، در ازای ۴۰٪ سود هر فروش آنلاین.', go: 'بخون' },
     },
     terms: {
       note: 'HOW IT WORKS',
@@ -187,7 +187,7 @@ export const copy: Record<Lang, Copy> = {
         { ...media.toolbox, title: 'Toolbox', kind: 'Nine-post grid', alt: 'Toolbox nine-post grid' },
         { ...media.okala, title: 'Okala', kind: 'App concept', alt: 'Okala app concept poster' },
       ],
-      caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'Atarinaji', teaser: 'A store I built for no fee, in exchange for 40% of the profit on every online sale. It is now on page one of Google.', go: 'Read it' },
+      caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'Atarinaji', teaser: 'A store I built for no fee, in exchange for 40% of the profit on every online sale.', go: 'Read it' },
     },
     terms: {
       note: 'HOW IT WORKS',
