@@ -8,6 +8,11 @@ import { LanguageProvider } from './lib/language';
 // the case study is its own download: most visitors never open it
 const CaseStudy = lazy(() => import('./components/CaseStudy').then((m) => ({ default: m.CaseStudy })));
 const Case = () => <Suspense fallback={null}><CaseStudy /></Suspense>;
+// the blog, its own download too
+const BlogIndex = lazy(() => import('./blog/BlogIndex').then((m) => ({ default: m.BlogIndex })));
+const BlogPost = lazy(() => import('./blog/BlogPost').then((m) => ({ default: m.BlogPost })));
+const Blog = () => <Suspense fallback={null}><BlogIndex /></Suspense>;
+const Post = () => <Suspense fallback={null}><BlogPost /></Suspense>;
 
 function Shell() {
   return <LanguageProvider><Outlet /></LanguageProvider>;
@@ -26,6 +31,11 @@ export const router = createBrowserRouter([
       // case studies: the work told in full
       { path: '/work/atarinaji', element: <Case /> },
       { path: '/en/work/atarinaji', element: <Case /> },
+      // the blog: Persian at /blog, English at /en/blog
+      { path: '/blog', element: <Blog /> },
+      { path: '/blog/:slug', element: <Post /> },
+      { path: '/en/blog', element: <Blog /> },
+      { path: '/en/blog/:slug', element: <Post /> },
       { path: '*', element: <NotFound /> },
     ],
   },
