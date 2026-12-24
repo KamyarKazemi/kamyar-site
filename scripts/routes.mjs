@@ -81,5 +81,32 @@ await p.goto(`${base}/en/work/atarinaji`, { waitUntil: 'networkidle' });
 s = await state();
 ok(`/en/work/atarinaji loads directly in English (${s.h1})`, s.h1 === 'Atarinaji' && s.dir === 'ltr');
 
+// the blog speaks the language of the site around it: opened from the menu, in the list, in the post, and across the switch
+const FA = /[\u0600-\u06ff]/;
+const read = () => p.evaluate(() => ({ lang: document.documentElement.lang, path: location.pathname, h1: document.querySelector('.bl h1 .st__face')?.textContent ?? '', words: [...document.querySelectorAll('.bl h1 .st__face, .bl h2, .bl h3, .bl p, .bl li, .bl figcaption, .bl .bl-chip, .bl .cs-top__kicker, .bl .bl-read, .bl-scores text')].map((e) => e.textContent.trim()).filter((t) => /[a-z\u0600-\u06ff]{2}/i.test(t)) }));
+for (const [home, lang, other] of [['/', 'fa', 'en'], ['/en', 'en', 'fa']]) {
+  const right = (x, l) => x.lang === l && x.words.length > 2 && x.words.every((t) => FA.test(t) === (l === 'fa'));
+  const say = (x, l) => x.words.filter((t) => FA.test(t) !== (l === 'fa')).slice(0, 3).join(' | ');
+  await p.goto(`${base}${home}`, { waitUntil: 'networkidle' });
+  await p.click('.head a[href$="/blog"]');
+  await p.waitForSelector('.bl-feat');
+  await p.waitForTimeout(1800);
+  let x = await read();
+  ok(`${lang}: the menu opens a blog all in ${lang} (${x.path}) ${say(x, lang)}`, right(x, lang));
+  await p.click('.bl-feat');
+  await p.waitForSelector('.bl--post');
+  await p.waitForTimeout(1800);
+  x = await read();
+  ok(`${lang}: its post is all in ${lang} (${x.path}, ${x.words.length} texts) ${say(x, lang)}`, right(x, lang));
+  await p.click('.cs-top__lang');
+  await p.waitForTimeout(1800);
+  x = await read();
+  ok(`${lang}: the switch opens the same post in ${other} (${x.path}) ${say(x, other)}`, right(x, other) && x.path.endsWith('/blog/godot-npc-ai'));
+  await p.click('.cs-top__back');
+  await p.waitForTimeout(1800);
+  x = await read();
+  ok(`${lang}: and back from there is the ${other} blog (${x.path}) ${say(x, other)}`, right(x, other));
+}
+
 await b.close();
 console.log(errors.length ? [...new Set(errors)].join('\n') : 'no page errors');

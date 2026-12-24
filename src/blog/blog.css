@@ -2,6 +2,8 @@
    reach the home page or the case study. Sides are written as start and end, so the Persian blog mirrors on its own. */
 
 .bl { --fs: 19px; }
+/* the typewriter font has no Persian letters: those come from the site's own font, not the system's Courier */
+.bl:lang(fa) { --typed: 'Courier Prime', 'Vazirmatn Variable', monospace; }
 .bl-main { width: min(1240px, 100%); margin: 0 auto; padding: 0 var(--gutter) 40px; }
 .bl-foot { margin-top: 72px; }
 /* the case study pins its typed labels to the top of their row, which in the bar lifts the kicker to the edge; the blog keeps it centred */
@@ -31,7 +33,6 @@
 .bl-tag:hover { translate: -2px -3px; box-shadow: 5px 6px 0 var(--ink); }
 .bl-tag[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .bl-feat { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 44px); align-items: center; padding: clamp(18px, 3vw, 36px); background: var(--paper); text-decoration: none; clip-path: polygon(0 1.5%, 6% 0, 15% 1.2%, 30% .2%, 45% 1.4%, 62% .3%, 78% 1.5%, 92% .2%, 100% 1.1%, 99.4% 50%, 100% 98.6%, 88% 100%, 70% 98.8%, 52% 100%, 34% 98.6%, 18% 99.8%, 4% 98.7%, 0 99.6%, .6% 50%); filter: drop-shadow(5px 7px 0 rgb(24 22 20 / .35)); }
-.bl-borrowed { margin-bottom: 24px; font-weight: 700; }
 .bl-feat h2 { font: 400 clamp(30px, 3.6vw, 48px) / 1.15 var(--display); }
 .bl-feat p { margin-top: 12px; }
 .bl-feat:hover .bl-print { rotate: 0deg; scale: 1.02; }
@@ -95,6 +96,7 @@
 .bl-code .is-text { color: #f2c9a0; }
 .bl-code .is-word { color: #ff8b7e; }
 .bl-scores { display: block; width: 100%; height: auto; margin-top: 34px; }
+.bl-scores { direction: ltr; }
 .bl-scores text { font: 700 12px var(--typed); fill: #cfcac0; }
 .bl-scores .name { font-size: 14px; fill: var(--paper); }
 .bl-scores path { fill: none; stroke-linejoin: round; stroke-linecap: round; }

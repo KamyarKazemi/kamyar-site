@@ -190,8 +190,8 @@ function Reader({ post }: { post: Post }) {
           </header>
 
           <div className="bl-tools" role="toolbar" aria-label={b.tools.label}>
-            <button type="button" className="bl-tbtn" aria-label={b.tools.smaller} disabled={prefs.size <= 0} onClick={() => set({ size: prefs.size - 1 })}>A−</button>
-            <button type="button" className="bl-tbtn" aria-label={b.tools.bigger} disabled={prefs.size >= SIZES.length - 1} onClick={() => set({ size: prefs.size + 1 })}>A+</button>
+            <button type="button" className="bl-tbtn" aria-label={b.tools.smaller} disabled={prefs.size <= 0} onClick={() => set({ size: prefs.size - 1 })}><bdi dir="ltr">A−</bdi></button>
+            <button type="button" className="bl-tbtn" aria-label={b.tools.bigger} disabled={prefs.size >= SIZES.length - 1} onClick={() => set({ size: prefs.size + 1 })}><bdi dir="ltr">A+</bdi></button>
             <button type="button" className="bl-tbtn" aria-pressed={prefs.focus} onClick={() => set({ focus: !prefs.focus })}>{b.tools.focus}</button>
           </div>
 

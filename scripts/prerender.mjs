@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const server = join(dist, '.ssr', 'entry-server.js');
-const { render, pages, missing, headHtml, SITE_URL } = await import(pathToFileURL(server).href);
+const { render, pages, missing, headHtml, unpaired, SITE_URL } = await import(pathToFileURL(server).href);
 
 // what the components look for in a browser while they render. Set after the import on purpose: the motion libraries check for a
 // browser when they load, and must load as they would on a server. A returning visitor is assumed, so the home page renders the site
@@ -54,6 +54,10 @@ function page(meta, html) {
 
 // with clean URLs on, Vercel serves /en/blog from en/blog.html
 const fileFor = (path) => join(dist, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+// every published post is there in both languages, so neither site ever shows a post in the other's language
+const alone = unpaired();
+if (alone.length) throw new Error(`published in one language only (add the other one in src/content/blog/posts, or mark it draft): ${alone.map((p) => `${p.lang}/${p.slug}`).join(', ')}`);
+
 const all = pages();
 for (const meta of all) {
   const file = fileFor(meta.path);

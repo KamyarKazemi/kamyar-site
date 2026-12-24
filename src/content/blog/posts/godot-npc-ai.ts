@@ -1,6 +1,7 @@
 import type { Post } from '../types';
+import { code } from './godot-npc-ai.code';
 
-// The code here is cut from public/blog/godot-npc-ai/small_mind.gd, which was run and tested in Godot 4.7.2. Change both together.
+// The Persian version is godot-npc-ai.fa.ts: change both together.
 // The numbers are from the NPC Minds repository, its tests and the voiceover of the NPC Minds video.
 const at = '/blog/godot-npc-ai';
 const repo = 'https://github.com/KamyarKazemi/npc-minds';
@@ -8,6 +9,7 @@ const video = 'https://www.youtube.com/watch?v=3dc9WOKcGBA';
 
 export const godotNpcAi: Post = {
   slug: 'godot-npc-ai',
+  translation: 'godot-npc-ai',
   lang: 'en',
   title: 'Godot NPC AI that remembers and gossips, without an LLM',
   description: 'Build Godot 4 NPCs that see, remember, forget, decide and gossip, in plain GDScript with no AI model. Tested code to paste, and a free add-on.',
@@ -32,131 +34,41 @@ export const godotNpcAi: Post = {
 
     { h: 'What you need' },
     { p: `Godot 4, a 3D scene, and NPCs that are a CharacterBody3D. I tested this in Godot 4.7.2. Keep walls on collision layer 1 and people on any other layer, or they will block each other’s view. Download [small_mind.gd](${at}/small_mind.gd), or build it from the pieces below, and add it as a child node called SmallMind under each NPC.` },
-    { file: 'small_mind.gd · the start', code: `class_name SmallMind
-extends Node
-
-@export_range(0, 1) var temper := 0.5        # how fast it gets angry
-@export_range(0, 1) var fearfulness := 0.5   # how easily it is scared
-@export_range(0, 1) var credulity := 0.5     # how easily it believes what it is told
-
-static var next_id := 1
-var memories: Array[Dictionary] = []
-@onready var body: Node3D = get_parent()
-
-func _ready() -> void:
-	add_to_group("minds")` },
+    { file: 'small_mind.gd · the start', code: code.start },
 
     { h: '1. Notice: who saw it?' },
     { p: 'In many games a theft flips one switch, and the whole town knows, even people who were miles away. Here you only say what happened. *Every mind works out for itself* whether it noticed.' },
-    { file: 'small_mind.gd · notice', code: `static func report(who: Node3D, did: String, victim: Node3D, harm: float, threat: float) -> void:
-	var deed := {"id": next_id, "who": who, "did": did, "victim": victim, "harm": harm, "threat": threat}
-	next_id += 1
-	who.get_tree().call_group("minds", "witness", deed)
-
-func can_see(point: Vector3) -> bool:
-	var to := point - body.global_position
-	if to.length() > 18.0 or (-body.global_basis.z).angle_to(to) > deg_to_rad(70.0):
-		return false
-	var eyes := body.global_position + Vector3.UP * 1.6
-	var ray := PhysicsRayQueryParameters3D.create(eyes, point + Vector3.UP * 1.2, 1)
-	return body.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()` },
+    { file: 'small_mind.gd · notice', code: code.notice },
     { p: 'Three questions: is it within 18 metres, is it in front of me, and is there a wall in the way? The ray is the expensive part, and it only runs when somebody actually does something.' },
     { img: `${at}/notice.webp`, alt: 'A drawn market: a thief hides an orange behind the stall while a second person’s field of view, a dashed cone, falls on them', width: 1360, height: 678, cap: 'In range, in front, nothing in the way. From my video about NPC Minds, where the bread is an orange.' },
 
     { h: '2. Judge: what does it mean to me?' },
     { p: 'The same theft should not feel the same to everybody. The deed says what happened, as numbers. Each mind turns those numbers into its own feelings, and keeps them as a memory.' },
-    { file: 'small_mind.gd · judge', code: `func witness(deed: Dictionary) -> void:
-	if deed.who == body:
-		return                                   # nobody holds a grudge against themselves
-	var mine: bool = deed.victim == body
-	var place: Node3D = deed.victim if deed.victim else deed.who
-	if not mine and not can_see(place.global_position):
-		return
-	memories = memories.filter(func(m: Dictionary) -> bool: return left(m) > 0.02)   # let go of old news
-	var share := 1.0 if mine else 0.4            # what happens to me weighs more
-	memories.append({
-		"id": deed.id, "who": deed.who, "did": deed.did, "victim": deed.victim, "belief": 1.0,
-		"dislike": deed.harm * share,
-		"fear": deed.threat * share * lerpf(0.3, 1.2, fearfulness),
-		"learned": now(), "half_life": 600.0 if mine else 120.0,
-	})` },
+    { file: 'small_mind.gd · judge', code: code.judge },
     { p: 'Look at the first two lines. A mind *never stores its own deeds*. That small rule is why Tariq leaves out the bread later.' },
 
     { h: '3. Fade: let them forget' },
     { p: 'An NPC who hates you forever over one insult feels broken, and so does one who forgets as you walk away. So every memory has a half-life: after that many seconds, half of the feeling is gone.' },
-    { file: 'small_mind.gd · fade', code: `func now() -> float:
-	return Time.get_ticks_msec() / 1000.0
-
-func left(memory: Dictionary) -> float:
-	return memory.belief * pow(0.5, (now() - memory.learned) / memory.half_life)
-
-func feel(who: Node3D, feeling: String) -> float:
-	var total := 0.0
-	for m in memories:
-		if m.who == who:
-			total += m[feeling] * left(m)
-	return clampf(total, 0.0, 1.0)` },
+    { file: 'small_mind.gd · fade', code: code.fade },
     { p: 'Notice that there is no “angry” switch anywhere. How somebody feels about you is just the sum of what they remember, right now. In the full add-on, serious things fade slower and fear fades faster than dislike. When Tariq robs the Baker there, the Baker still feels half of it 56 minutes later.' },
     { img: `${at}/fade.webp`, alt: 'Three paper photos on a washing line under a drawn sun: greeting has bleached almost white, insult is starting to fade, theft is still dark', width: 1360, height: 678, cap: 'Greetings go in minutes. A theft stays.' },
 
     { h: '4. Decide: utility AI in a few lines' },
     { p: 'Utility AI sounds complicated and isn’t. Give every possible action a score for how much sense it makes right now, and do the one with the highest score. It is how you pick lunch.' },
-    { file: 'small_mind.gd · decide', code: `func decide(who: Node3D) -> String:
-	var near := 1.0 - smoothstep(2.0, 10.0, body.global_position.distance_to(who.global_position))
-	var dislike := feel(who, "dislike")
-	var fear := feel(who, "fear")
-	var scores := {
-		"carry on": 0.35,
-		"confront": near * dislike * lerpf(0.4, 1.3, temper) * (1.0 - fear * 0.6),
-		"avoid": near * (fear * 0.9 + dislike * 0.45),
-	}
-	var best := "carry on"
-	for act: String in scores:
-		if scores[act] > scores[best]:
-			best = act
-	return best` },
+    { file: 'small_mind.gd · decide', code: code.decide },
     { p: '“Carry on” always has the same score, so anything else has to be worth stopping for. In my test, a hot-tempered NPC confronts the thief. *The same theft* makes a frightened one keep away. To add an action, add a line.' },
     { fig: 'scores', cap: 'FIG. 1 — Real scores from the full add-on: the Fruit Seller in my market, robbed at 0 seconds. Confront wins for almost six seconds, then carrying on wins again. Nobody told him to calm down.' },
 
     { h: '5. Gossip: tell a friend, badly' },
     { p: 'Now the fun part. An NPC looks through its memories for the thing that bothers it most and the listener doesn’t know yet. The listener decides how far to believe it.' },
-    { file: 'small_mind.gd · gossip', code: `func gossip_with(listener: SmallMind) -> void:
-	var news := {}
-	for m in memories:
-		var known := listener.memories.any(func(x: Dictionary) -> bool: return x.id == m.id)
-		if known or m.who == listener.body:
-			continue
-		if news.is_empty() or m.dislike * left(m) > news.dislike * left(news):
-			news = m                             # the thing that bothers me most
-	if not news.is_empty():
-		listener.hear(news, body)
-
-func hear(news: Dictionary, teller: Node3D) -> void:
-	var m := news.duplicate()
-	m.belief = clampf(news.belief * (0.3 + credulity * 0.7) - feel(teller, "dislike"), 0.0, 1.0)
-	m.learned = now()
-	m.half_life = 300.0
-	memories.append(m)` },
+    { file: 'small_mind.gd · gossip', code: code.gossip },
     { p: 'So why does Tariq leave out the bread? Nothing in the code tells him to lie. He has no memory of doing anything wrong. The only thing on his mind is a baker who shouted at him, so that is the story he tells. *The lie is just what he remembers*.' },
 
     { h: 'Put it in your game' },
     { p: 'Report what people do, from anywhere. The two numbers are how harmful and how threatening it was, from 0 to 1.' },
-    { file: 'when it happens', code: `SmallMind.report(tariq, "stole bread from", baker, 0.7, 0.3)
-SmallMind.report(baker, "shouted at", tariq, 0.5, 0.4)
-tariq.get_node("SmallMind").gossip_with(leila.get_node("SmallMind"))` },
+    { file: 'when it happens', code: code.report },
     { p: 'Then let each NPC think four times a second instead of every frame. The random start spreads a crowd out, so they don’t all think on the same frame.' },
-    { file: 'npc.gd', code: `extends CharacterBody3D
-
-@export var player: Node3D
-var doing := "carry on"
-var think_in := randf() * 0.25
-
-func _physics_process(delta: float) -> void:
-	think_in -= delta
-	if think_in <= 0.0:
-		think_in = 0.25
-		doing = $SmallMind.decide(player)
-	# move, turn and speak here, depending on what it is doing` },
+    { file: 'npc.gd', code: code.npc },
     { p: 'This is the mind, not the body. Walking, animation and the lines they say are up to you.' },
 
     { h: 'What the full add-on does on top' },
@@ -170,7 +82,7 @@ func _physics_process(delta: float) -> void:
     ] },
     { img: `${at}/inspector.webp`, alt: 'The NPC Minds example in Godot. A panel beside the scene lists Leila’s personality, the score of each action, what she feels about the Baker and Tariq, and one memory: the Baker picked a fight with Tariq, told by Tariq, believes it', width: 1152, height: 648, cap: 'Inside Leila’s head. One memory, told by Tariq, and she believes it.' },
     { p: 'And the theft is still one line:' },
-    { file: 'NPC Minds', code: 'Social.report(&"steal", tariq, baker, Vector3.INF, {"what": "a loaf of bread"})' },
+    { file: 'NPC Minds', code: code.addon },
 
     { h: 'Is it fast enough?' },
     { p: 'For a couple of dozen people, easily. In my market scene with 27 people, one decision takes about 26 microseconds. Everybody deciding four times a second adds up to about *a twentieth of a millisecond per frame*.' },

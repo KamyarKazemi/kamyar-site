@@ -19,17 +19,13 @@ const Print = ({ p }: { p: Post }) => (
   <span className="bl-print"><i className="bl-pin" aria-hidden="true" /><img src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" /></span>
 );
 
-const tongue = (p: Post) => ({ lang: p.lang, dir: p.lang === 'fa' ? 'rtl' : 'ltr' });
-
 /** The blog, at /blog and /en/blog: a wall of pinned prints, the newest one large. */
 export function BlogIndex() {
   const { lang, t, turnTo } = useLanguage();
   const { search } = useLocation();
   const b = blogCopy[lang];
   const drafts = import.meta.env.DEV || new URLSearchParams(search).has('drafts');
-  // a language with no posts of its own yet lists the other one's, each card in its own language
-  const all = useMemo(() => { const own = postsIn(lang, drafts); return own.length ? own : postsIn(lang === 'fa' ? 'en' : 'fa', drafts); }, [lang, drafts]);
-  const borrowed = all[0] !== undefined && all[0].lang !== lang;
+  const all = useMemo(() => postsIn(lang, drafts), [lang, drafts]);
   const tags = useMemo(() => [...new Set(all.map((p) => p.tag))], [all]);
   const [tag, setTag] = useState<string | null>(null);
   const list = all.filter((p) => !tag || p.tag === tag);
@@ -105,29 +101,28 @@ export function BlogIndex() {
           </div>
         ) : (
           <>
-            {borrowed ? <p className="bl-borrowed">{b.borrowed}</p> : null}
             {tags.length > 1 ? (
               <div className="bl-tags" role="group" aria-label={b.all}>
                 {[null, ...tags].map((x) => <button key={x ?? ''} type="button" className="bl-tag" aria-pressed={tag === x} onClick={() => filter(x)}>{x ?? b.all}</button>)}
               </div>
             ) : null}
             {first ? (
-              <Link className="bl-feat" {...tongue(first)} to={postPath(first) + q} onClick={go(postPath(first) + q)}>
+              <Link className="bl-feat" to={postPath(first) + q} onClick={go(postPath(first) + q)}>
                 <Print p={first} />
                 <div>
-                  <div className="bl-kicker"><span className="bl-chip">{first.tag}</span>{first.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={first.date}>{dateOf(first.date, first.lang)}</time></span></div>
+                  <div className="bl-kicker"><span className="bl-chip">{first.tag}</span>{first.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={first.date}>{dateOf(first.date, lang)}</time></span></div>
                   <h2>{first.title}</h2>
                   <p>{first.description}</p>
-                  <span className="bl-read">{blogCopy[first.lang].read} · {minutes(first)} {blogCopy[first.lang].minRead}</span>
+                  <span className="bl-read">{b.read} · {minutes(first)} {b.minRead}</span>
                 </div>
               </Link>
             ) : null}
             {rest.length ? (
               <div className="bl-grid">
                 {rest.map((p, i) => (
-                  <Link key={p.slug} className="bl-card" {...tongue(p)} to={postPath(p) + q} onClick={go(postPath(p) + q)} style={{ '--r': `${i % 2 ? 1.2 : -1}deg` } as CSSProperties}>
+                  <Link key={p.slug} className="bl-card" to={postPath(p) + q} onClick={go(postPath(p) + q)} style={{ '--r': `${i % 2 ? 1.2 : -1}deg` } as CSSProperties}>
                     <Print p={p} />
-                    <div className="bl-kicker"><span className="bl-chip">{p.tag}</span>{p.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={p.date}>{dateOf(p.date, p.lang)}</time> · {minutes(p)} {blogCopy[p.lang].minRead}</span></div>
+                    <div className="bl-kicker"><span className="bl-chip">{p.tag}</span>{p.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={p.date}>{dateOf(p.date, lang)}</time> · {minutes(p)} {b.minRead}</span></div>
                     <h2>{p.title}</h2>
                     <p>{p.description}</p>
                   </Link>
