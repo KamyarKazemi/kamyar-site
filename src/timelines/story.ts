@@ -14,7 +14,8 @@ export function storyTimelines(): () => void {
     ScrollTrigger.create({ trigger: p, start: 'bottom 30%', onEnter: () => p.classList.add('is-passed'), onLeaveBack: () => p.classList.remove('is-passed') });
   }
   for (const pen of gsap.utils.toArray<SVGPathElement>('.key__pen path')) {
-    gsap.fromTo(pen, { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.6, ease: 'power2.out', onStart: () => sfx('pen', 0.28), scrollTrigger: { trigger: pen.closest('mark'), start: 'top 58%', toggleActions: 'play none none reverse' } });
+    // it waits a little past its own length: at exactly 1 the round tip already shows, as a red dot
+    gsap.fromTo(pen, { attr: { 'stroke-dashoffset': 1.1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.6, ease: 'power2.out', onStart: () => sfx('pen', 0.28), scrollTrigger: { trigger: pen.closest('mark'), start: 'top 58%', toggleActions: 'play none none reverse' } });
   }
 
   const mm = gsap.matchMedia();
