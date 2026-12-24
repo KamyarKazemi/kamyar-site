@@ -22,6 +22,8 @@ export interface BlogCopy {
   reel: string;
   onlyIn: string;
   onlyInGo: string;
+  /** over the other language's posts, while this one has none */
+  borrowed: string;
   tools: { label: string; smaller: string; bigger: string; focus: string };
   sticker: { make: string; title: string; style: string; format: string; styles: [string, string, string, string]; formats: [string, string, string]; drawing: string; ready: string; copy: string; copied: string; blocked: string; close: string; sign: string };
   zoom: { open: string; openCover: string; label: string; zoomIn: string; zoomOut: string; fit: string; close: string };
@@ -50,6 +52,7 @@ export const blogCopy: Record<Lang, BlogCopy> = {
     reel: 'Watch the video this post goes with',
     onlyIn: 'This post is only in English for now.',
     onlyInGo: 'Read it in English',
+    borrowed: 'These posts are only in Persian for now.',
     tools: { label: 'Reading tools', smaller: 'Smaller text', bigger: 'Larger text', focus: 'Focus' },
     sticker: { make: 'Copy as sticker', title: 'Sticker', style: 'Style', format: 'Format', styles: ['Paper note', 'Red print', 'Reel caption', 'Sticker title'], formats: ['Square', 'Post 4:5', 'Story 9:16'], drawing: 'Drawing your sticker…', ready: 'Here is your sticker.', copy: 'Copy image', copied: 'Copied. Paste it into a story or a DM.', blocked: 'This browser does not allow copying images. Right-click or long-press the sticker to save it.', close: 'Close', sign: 'KAMYAR KAZEMI · BLOG' },
     zoom: { open: 'Open full size', openCover: 'Open the cover full size', label: 'Full size view', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit', close: 'Close' },
@@ -76,6 +79,7 @@ export const blogCopy: Record<Lang, BlogCopy> = {
     reel: 'ویدیوی این نوشته رو ببین',
     onlyIn: 'این نوشته فعلاً فقط به انگلیسیه.',
     onlyInGo: 'نسخه‌ی انگلیسی رو بخون',
+    borrowed: 'نوشته‌ها فعلاً فقط به انگلیسیه.',
     tools: { label: 'ابزار خوندن', smaller: 'متن کوچک‌تر', bigger: 'متن بزرگ‌تر', focus: 'تمرکز' },
     sticker: { make: 'استیکرش کن', title: 'استیکر', style: 'سبک', format: 'اندازه', styles: ['کاغذ', 'چاپ قرمز', 'زیرنویس ریلز', 'تیتر استیکری'], formats: ['مربع', 'پست ۴:۵', 'استوری ۹:۱۶'], drawing: 'دارم استیکرت رو می‌کشم…', ready: 'استیکرت آماده‌ست.', copy: 'کپی تصویر', copied: 'کپی شد. توی استوری یا دایرکت پیست کن.', blocked: 'این مرورگر اجازه‌ی کپی تصویر نمی‌ده. روی استیکر راست‌کلیک کن یا نگه دار تا ذخیره‌ش کنی.', close: 'بستن', sign: 'KAMYAR KAZEMI · BLOG' },
     zoom: { open: 'نمایش در اندازه‌ی کامل', openCover: 'نمایش کاور در اندازه‌ی کامل', label: 'نمایش بزرگ', zoomIn: 'بزرگ‌نمایی', zoomOut: 'کوچک‌نمایی', fit: 'اندازه', close: 'بستن' },

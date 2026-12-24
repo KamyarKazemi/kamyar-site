@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useNavigationType, type To } from 'react-rout
 import { copy, type Copy, type Lang } from '../content/site';
 import { gsap } from './gsap';
 import { jag, POSE, stepped } from './paper';
+import { clearScraps } from './scraps';
 import { sfx } from './sfx';
 
 interface LanguageValue { lang: Lang; t: Copy; toggle: () => void; turnTo: (to: To) => void }
@@ -33,6 +34,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     html.lang = lang;
     html.dir = lang === 'fa' ? 'rtl' : 'ltr';
   }, [lang]);
+
+  useLayoutEffect(() => clearScraps, [pathname]);
 
   // a torn red sheet is pulled across the screen; the address changes while it covers the page, and the sheet carries on off the other side
   // `covered`: the page has already changed under it (a back or forward gesture), so the sheet starts over it and only pulls away

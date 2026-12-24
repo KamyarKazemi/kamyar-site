@@ -164,7 +164,7 @@ export function Header() {
       {onPick ? n.label : <><span className="head__label">{n.label}</span><span className="head__tag" data-text={`[${tag(n.id)}]`}>[{tag(n.id)}]<i className="head__type" aria-hidden="true" /></span></>}
       {!onPick && <svg className="pen" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={STROKES[0]} stroke="#ce261e" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray="1 1" /></svg>}
     </a>
-  )), ...(hasBlog(lang) ? [blog(onPick)] : [])];
+  )), ...(hasBlog() ? [blog(onPick)] : [])];
 
   const hush = () => { setSfxOff(!quiet); if (quiet) sfx('tap', 0.5); };
   return (

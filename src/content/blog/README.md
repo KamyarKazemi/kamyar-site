@@ -28,8 +28,8 @@ Every post is a file in `posts/`, written in the same typed style as the rest of
 4. Leave `draft: true` while you work on it. Drafts never appear on the live blog, in the sitemap or in Google. While running
    `npm run dev` drafts always show; on the live site, open `/en/blog?drafts`.
 5. Run `npm run og` to draw the post's share image (1200 × 630) into `public/og/`.
-6. Remove `draft: true` and deploy. The post is pre-rendered and added to the sitemap, and once the first post in a language is
-   published the Blog link appears in that language's header, phone menu and footer.
+6. Remove `draft: true` and deploy. The post is pre-rendered and added to the sitemap, and the Blog link is in the header, phone
+   menu and footer of both languages. A language with no posts of its own lists the other one's, and stays out of Google until it has one.
 
 ## SEO settings
 

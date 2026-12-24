@@ -68,6 +68,13 @@ function step(_time: number, deltaMs: number) {
   if (!live.length) { gsap.ticker.remove(step); running = false; }
 }
 
+/** Clears the scraps away with the page they fell on: left behind, their layer keeps the next page as tall as the last one. */
+export function clearScraps(): void {
+  live.length = 0;
+  layer?.remove();
+  layer = null;
+}
+
 /** Torn scraps falling under gravity from page points. They bounce on what is below them, jolt it, settle, and dry away. */
 export function dropScraps(points: { x: number; y: number }[]): void {
   if (!layer) {
@@ -76,6 +83,8 @@ export function dropScraps(points: { x: number; y: number }[]): void {
     layer.setAttribute('aria-hidden', 'true');
     document.body.append(layer);
   }
+  // measured without the layer itself, or it could only ever grow
+  layer.style.height = '0';
   layer.style.height = `${document.documentElement.scrollHeight}px`;
   const all = measure(), r = gsap.utils.random;
   for (const p of points) {
