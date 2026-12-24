@@ -55,7 +55,7 @@ export function layout(portrait: boolean): Layout {
     dist: portrait ? 1650 : 1050,
     hi: { x: -140 * s, z: -1400, ry: -6 },
     name: { x: 420 * s, z: -1620, ry: -10, ...(portrait ? { y: 0, x: -60 } : {}) },
-    me: portrait ? { x: 200, z: -2050, ry: -8 } : { x: 820, z: -1820, ry: -14 },
+    me: portrait ? { x: 90, z: -2050, ry: -8 } : { x: 850, z: -1820, ry: -14 },
     hiNote: { x: -500 * s, z: -1420, y: -430, ry: -6 },
     roles,
     portfolio: { x: 0, z: -3980, y: portrait ? -40 : 0 },
@@ -193,7 +193,7 @@ export function buildScene(root: HTMLElement, L: Layout, cam: Camera, drawBoard:
   cue(0, 'whoosh', 0.4);
   up('hi', 0.0, 'thud');
   breathe('hi', 0.6, B.name, 1.2);
-  tl.to(cam, { ...at(L.portrait ? L.name : { x: (L.name.x + L.me.x) / 2 - 120, z: L.name.z }, L.dist + (L.portrait ? 0 : 120)), ry: L.portrait ? 0 : -4, duration: 0.6, ease: 'power3.inOut' }, B.name - 0.32);
+  tl.to(cam, { ...at(L.portrait ? L.name : { x: (L.name.x + L.me.x) / 2 - 135, z: L.name.z }, L.dist + (L.portrait ? 0 : 120)), ry: L.portrait ? 0 : -4, duration: 0.6, ease: 'power3.inOut' }, B.name - 0.32);
   fold(['hi'], B.name - 0.12);
   up('name', B.name, 'thud');
   up('me', B.name + 0.13, 'flip', 0.55);

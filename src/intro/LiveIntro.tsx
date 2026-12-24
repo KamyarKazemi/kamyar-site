@@ -299,6 +299,8 @@ export function LiveIntro({ onReveal, onDone }: { onReveal: (after: number) => v
   });
 
   const fx = useRef<HTMLSpanElement>(null);
+  // his print, tall enough that the name in front of it stops under his mouth
+  const ME: [number, number] = L.portrait ? [860, 757] : [728, 641];
   // the board and its words fade at their own distances: close enough that they stand solid while the camera looks at them, far
   // enough that it does not walk through a ghost of them on its way to the next station (on a phone it stops just short of them)
   const near = L.portrait ? { board: 800, words: 800, play: 250 } : { board: 500, words: 150, play: 500 };
@@ -327,7 +329,7 @@ export function LiveIntro({ onReveal, onDone }: { onReveal: (after: number) => v
             {/* 1 — «سلام. … من کامیار هستم.» */}
             <Stand at={L.hi} rise="hi" box={[1500, 440]} shade={L.portrait ? undefined : 900}><Solid text={c.hi} size={L.portrait ? 300 : 280} rtl={rtl} depth={L.portrait ? 3 : 7} /></Stand>
             <Stand at={L.name} rise="name" box={[1500, 440]} shade={L.portrait ? undefined : 820}><Solid text={c.name} size={L.portrait ? 290 : 250} rtl={rtl} depth={L.portrait ? 3 : 7} /></Stand>
-            <Stand at={L.me} rise="me" box={[405, 651]} shade={L.portrait ? undefined : 360}><img className="li-print" src="/live/me.webp" alt="" style={{ width: 405, left: -202, top: -651 }} /></Stand>
+            <Stand at={L.me} rise="me" box={ME} shade={L.portrait ? undefined : 620}><img className="li-print" src="/live/kamyar.webp" alt="" style={{ width: ME[0], left: -ME[0] / 2, top: -ME[1] }} /></Stand>
             <Stand at={L.hiNote} rise="hiNote" box={[700, 40]}><span className="li-note">{c.hiNote}</span></Stand>
 
             {/* 2 — «ادیتور، فرانت‌اند دولوپر و موشن دیزاینر.» */}
