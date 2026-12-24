@@ -32,7 +32,7 @@ export interface PageMeta {
 const OG = '/og/kamyar.png';
 const person = { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Kamyar Kazemi', alternateName: 'کامیار کاظمی', url: absolute('/'), jobTitle: 'Frontend developer, editor and motion designer', sameAs: [links.instagram, links.github, links.telegram] };
 const crumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })) });
-const iso = (s: number) => `PT${Math.floor(s / 60)}M${Math.round(s % 60)}S`;
+
 const home = (lang: Lang) => (lang === 'en' ? '/en' : '/');
 
 function homePage(lang: Lang): PageMeta {
@@ -83,7 +83,6 @@ export function postPage(post: Post): PageMeta {
         '@type': 'BlogPosting', headline: post.title, description: post.description, url: absolute(path), mainEntityOfPage: absolute(path), inLanguage: post.lang,
         datePublished: post.date, dateModified: post.updated ?? post.date, image: absolute(post.cover.src), author: person, publisher: person,
         articleSection: post.tag, wordCount: text.split(/\s+/).length,
-        ...(post.audio ? { audio: { '@type': 'AudioObject', contentUrl: post.audio.src, encodingFormat: 'audio/mpeg', duration: iso(post.audio.duration), transcript: text, inLanguage: post.lang } } : {}),
       },
       crumbs([[copy[post.lang].fullName, home(post.lang)], [blogCopy[post.lang].link, blogPath(post.lang)], [post.title, path]]),
     ] }],

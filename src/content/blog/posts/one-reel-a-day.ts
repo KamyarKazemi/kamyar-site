@@ -1,6 +1,6 @@
 import type { Post } from '../types';
 
-// A sample written to show the blog working. It stays a draft until Kamyar rewrites it in his own words and records it.
+// A sample written to show the blog working. It stays a draft until Kamyar rewrites it in his own words.
 export const oneReelADay: Post = {
   slug: 'one-reel-a-day',
   lang: 'en',

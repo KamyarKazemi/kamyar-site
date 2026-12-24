@@ -31,10 +31,7 @@ const FRAMES = frame(false, '') + frame(true, 'BOSS');
 
 const ZoomIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l4.3 4.3-1.4 1.4L6 7.4V10H4zM20 20h-6v-2h2.6l-4.3-4.3 1.4-1.4 4.3 4.3V14h2z" /></svg>;
 
-/**
- * The figures a post can hold. They stand complete on the page; when motion is allowed, the post's tape takes them apart and builds
- * them again as the voice reaches them (BlogPost puts their parts on its timeline).
- */
+/** The figures a post can hold. They stand complete on the page; when motion is allowed, BlogPost builds each one as it scrolls into view. */
 export function Figure({ kind, cap, b, onZoom }: { kind: Kind; cap: string; b: BlogCopy; onZoom: (el: Element) => void }) {
   return (
     <figure className="bl-fig bl-rise" data-fig={kind}>

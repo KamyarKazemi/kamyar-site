@@ -12,14 +12,9 @@ import { applyHead } from '../seo/head';
 import { blogPage } from '../seo/pages';
 import { tearTitles } from '../timelines/tear';
 import { BlogTop, dateOf } from './BlogTop';
-import { script } from './timing';
+import { minutes } from './text';
 import '../styles/case.css';
 import './blog.css';
-
-const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" /></svg>;
-
-/** How long the post is to listen to: the recording when there is one, otherwise the paced reading. */
-const minutes = (p: Post) => Math.max(1, Math.round((p.audio?.duration ?? script(p).duration) / 60));
 
 const Print = ({ p }: { p: Post }) => (
   <span className="bl-print"><i className="bl-pin" aria-hidden="true" /><img src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" /></span>
@@ -115,7 +110,7 @@ export function BlogIndex() {
                   <div className="bl-kicker"><span className="bl-chip">{first.tag}</span>{first.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={first.date}>{dateOf(first.date, lang)}</time></span></div>
                   <h2>{first.title}</h2>
                   <p>{first.description}</p>
-                  <span className="bl-listen"><Play /> {b.listen} · {minutes(first)} {b.min}</span>
+                  <span className="bl-read">{b.read} · {minutes(first)} {b.minRead}</span>
                 </div>
               </Link>
             ) : null}
@@ -124,8 +119,8 @@ export function BlogIndex() {
                 {rest.map((p, i) => (
                   <Link key={p.slug} className="bl-card" to={postPath(p) + q} onClick={go(postPath(p) + q)} style={{ '--r': `${i % 2 ? 1.2 : -1}deg` } as CSSProperties}>
                     <Print p={p} />
-                    <div className="bl-kicker"><span className="bl-chip">{p.tag}</span>{p.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={p.date}>{dateOf(p.date, lang)}</time> · {minutes(p)} {b.min}</span></div>
-                    <h3>{p.title}</h3>
+                    <div className="bl-kicker"><span className="bl-chip">{p.tag}</span>{p.draft ? <span className="bl-chip is-draft">{b.draft}</span> : null}<span className="typed"><time dateTime={p.date}>{dateOf(p.date, lang)}</time> · {minutes(p)} {b.minRead}</span></div>
+                    <h2>{p.title}</h2>
                     <p>{p.description}</p>
                   </Link>
                 ))}

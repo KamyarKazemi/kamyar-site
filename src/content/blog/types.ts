@@ -1,18 +1,23 @@
 import type { Lang } from '../site';
 
-/** The figures a post can hold. Each one is drawn by the blog and moves with the tape when the voice reaches it. */
+/** The drawn figures a post can hold. Each one builds itself as it scrolls into view. */
 export type Figure = 'timeline' | 'ease' | 'compare';
 
 /**
- * A post is a list of blocks, read top to bottom, in the order they are said.
- *   { p }    a paragraph. A phrase between *asterisks* gets the red pen underline as it is said.
- *   { h }    a heading. Each heading is a chapter pin on the tape.
- *   { fig }  a figure, with its caption.
+ * A post is a list of blocks, read top to bottom.
+ *   { p }     a paragraph
+ *   { h }     a heading; { h, sub: true } is a smaller one under it
+ *   { list }  a list; `ordered` numbers it
+ *   { img }   a picture with its alt text, real width and height, and an optional caption
+ *   { fig }   a drawn figure, with its caption
+ * In any text, a phrase between *asterisks* gets the red pen underline, and [words](/en/work/atarinaji) is a link.
  * `note` on a paragraph pins a torn margin note beside it: [the typed label, the note].
  */
 export type Block =
   | { p: string; note?: readonly [string, string] }
-  | { h: string }
+  | { h: string; sub?: boolean }
+  | { list: readonly string[]; ordered?: boolean }
+  | { img: string; alt: string; width: number; height: number; cap?: string }
   | { fig: Figure; cap: string };
 
 export interface Post {
@@ -29,15 +34,9 @@ export interface Post {
   date: string;
   updated?: string;
   cover: { src: string; alt: string; width: number; height: number };
-  /**
-   * His recording, kept outside the site (a public Vercel Blob store), so it is never part of the code or the deploy.
-   * `duration` in seconds. `timings`: optional URL of a JSON array with the start time of every word, from a transcription tool;
-   * without it the words are spread evenly across the recording.
-   */
-  audio?: { src: string; duration: number; timings?: string };
   /** the slug of the same post in the other language, when there is one */
   translation?: string;
-  /** the Instagram reel this post goes with */
+  /** the Instagram reel or YouTube video this post goes with */
   reel?: string;
   blocks: readonly Block[];
 }

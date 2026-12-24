@@ -1,7 +1,6 @@
 # The blog
 
-Every post is a file in `posts/`, written in the same typed style as the rest of the site's copy. The recording of each post lives
-outside the site, in a public Vercel Blob store, so audio is never part of the code or the deploy.
+Every post is a file in `posts/`, written in the same typed style as the rest of the site's copy.
 
 ## Add a post
 
@@ -13,36 +12,22 @@ outside the site, in a public Vercel Blob store, so audio is never part of the c
    - `tag`: the filter it sits under on the blog page.
    - `date`: `yyyy-mm-dd`. Add `updated` when you change a post later.
    - `cover`: an image in `public/`, with its alt text and its real width and height.
-   - `blocks`: the post, top to bottom, in the order you say it.
-     - `{ p: '…' }` is a paragraph. Put `*asterisks*` around a phrase and the red pen underlines it as you say it.
+   - `blocks`: the post, top to bottom.
+     - `{ p: '…' }` is a paragraph. Put `*asterisks*` around a phrase and the red pen underlines it.
+     - `[words](/en/work/atarinaji)` inside any text is a link, to a page of the site or a full address.
      - `{ p: '…', note: ['LABEL', 'the note'] }` pins a margin note beside the paragraph.
-     - `{ h: '…' }` is a heading. Each heading is a chapter pin on the tape.
-     - `{ fig: 'timeline' | 'ease' | 'compare', cap: '…' }` is a figure that moves with the tape.
+     - `{ h: '…' }` is a heading; `{ h: '…', sub: true }` is a smaller one under it.
+     - `{ list: ['…', '…'] }` is a list; add `ordered: true` to number it.
+     - `{ img: '/blog/…webp', alt: '…', width: 1600, height: 900, cap: '…' }` is a picture. Put the file in `public/blog/`.
+     - `{ fig: 'timeline' | 'ease' | 'compare', cap: '…' }` is a drawn figure that builds itself as it is reached.
    - `translation`: the slug of the same post in the other language, once it exists. That links the two for Google.
-   - `reel`: the Instagram reel the post goes with (optional).
+   - `reel`: the Instagram reel or YouTube video the post goes with (optional).
 3. Add it to the list in `index.ts`.
-4. Leave `draft: true` while you work on it. Drafts never appear on the live blog, in the sitemap or in Google. To see one on the
-   live site, add `?drafts` to the address, for example `/en/blog?drafts`. While running `npm run dev` drafts always show.
-
-On a draft's page the tape has a "Try a recording" button: pick an MP3 from your computer and the post plays with it, spread evenly
-across its length. Nothing is uploaded; it is only a preview in your browser.
-
-## Add the recording
-
-1. In Vercel, open the project, then **Storage → Create → Blob**, and create a store (once).
-2. Upload the MP3 there. Copy its public URL.
-3. In the post, add:
-
-   ```ts
-   audio: { src: 'https://….public.blob.vercel-storage.com/my-first-cut.mp3', duration: 112 },
-   ```
-
-   `duration` is the length in seconds. The reader only downloads the recording when they press play.
-4. Optional, for words that ink exactly as you say them: export word timings from a transcription tool as a JSON array with one start
-   time (in seconds) per word, in order, for example `[0.42, 0.61, 0.95, …]`. Upload it next to the MP3 and add its URL as
-   `audio.timings`. Without it the words are spread evenly over the recording, which already reads well.
-5. Remove `draft: true` and deploy. The post is pre-rendered, added to the sitemap, and the Blog link appears in the site's footer
-   once the first post in that language is published.
+4. Leave `draft: true` while you work on it. Drafts never appear on the live blog, in the sitemap or in Google. While running
+   `npm run dev` drafts always show; on the live site, open `/en/blog?drafts`.
+5. Run `npm run og` to draw the post's share image (1200 × 630) into `public/og/`.
+6. Remove `draft: true` and deploy. The post is pre-rendered and added to the sitemap, and once the first post in a language is
+   published the Blog link appears in that language's header, phone menu and footer.
 
 ## SEO settings
 
