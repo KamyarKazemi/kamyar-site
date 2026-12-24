@@ -1,6 +1,7 @@
 import type { Lang } from '../site';
 import { easingForEditors } from './posts/easing-for-editors';
 import { gamingStoryEdit } from './posts/gaming-story-edit';
+import { godotNpcAi } from './posts/godot-npc-ai';
 import { oneReelADay } from './posts/one-reel-a-day';
 import { blogPath } from './path';
 import type { Post } from './types';
@@ -9,7 +10,7 @@ export { blogPath } from './path';
 export type { Block, Figure, Post } from './types';
 
 /** Every post, in both languages. A new post is a new file in posts/, added here. */
-export const posts: readonly Post[] = [gamingStoryEdit, easingForEditors, oneReelADay];
+export const posts: readonly Post[] = [godotNpcAi, gamingStoryEdit, easingForEditors, oneReelADay];
 
 const newestFirst = (a: Post, b: Post) => b.date.localeCompare(a.date);
 

@@ -8,7 +8,8 @@ import { PageHead } from './seo/PageHead';
 
 /** Drawn together with a page that is its own download: once both are in place, the pre-rendered copy they replace goes. */
 const Settle = () => { useLayoutEffect(settle, []); return null; };
-const Own = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}<Settle /></Suspense>;
+// first, so the page measures its scroll positions with the copy already gone
+const Own = ({ children }: { children: ReactNode }) => <Suspense fallback={null}><Settle />{children}</Suspense>;
 
 // the case study is its own download: most visitors never open it
 const CaseStudy = lazy(() => import('./components/CaseStudy').then((m) => ({ default: m.CaseStudy })));

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Figure as Kind } from '../content/blog';
 import type { BlogCopy } from '../content/blog/copy';
+import { scores } from './scores';
 
 /** The same frame before and after the look: plain capture, then graded in the game's world. Drawn, not taken from any game. */
 const frame = (after: boolean, label: string) => {
@@ -29,6 +30,25 @@ const frame = (after: boolean, label: string) => {
 };
 const FRAMES = frame(false, '') + frame(true, 'BOSS');
 
+/** What one NPC wanted to do, four times a second, around a theft: recorded from NPC Minds running, not drawn by hand. */
+function Scores() {
+  const X = (t: number) => 54 + ((t - 2) / 11) * 570, Y = (v: number) => 268 - (v / 0.6) * 230;
+  const line = (n: number) => scores.map(([t, s], i) => `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(s[n] ?? 0).toFixed(1)}`).join('');
+  return (
+    <svg className="bl-scores" viewBox="0 0 640 320" role="img" aria-label="Line chart over eleven seconds. Carry on leads at 0.43. At the theft, confront jumps to 0.57 and leads for almost six seconds, then falls until carry on leads again.">
+      {[0, 0.2, 0.4, 0.6].map((v) => <g key={v}><path d={`M54 ${Y(v)}H624`} className="grid" /><text x="44" y={Y(v) + 4} textAnchor="end">{v.toFixed(1)}</text></g>)}
+      {[0, 2, 4, 6, 8, 10].map((s) => <text key={s} x={X(2.8 + s)} y="290" textAnchor="middle">{s}s</text>)}
+      <path d={`M${X(2.8)} 30V268`} className="mark" /><text x={X(2.8) + 7} y="24">the theft</text>
+      {[2, 3, 4, 6].map((n) => <path key={n} d={line(n)} className="rest" />)}
+      <path d={line(0)} className="on" /><path d={line(5)} className="hot" />
+      <text x="624" y={Y(0.43) - 10} textAnchor="end" className="name">carry on</text>
+      <text x={X(4.4)} y={Y(0.56)} className="name">confront</text>
+      <text x="624" y={Y(0.2) - 6} textAnchor="end">the others</text>
+      <text x="339" y="312" textAnchor="middle">seconds after the theft</text>
+    </svg>
+  );
+}
+
 const ZoomIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l4.3 4.3-1.4 1.4L6 7.4V10H4zM20 20h-6v-2h2.6l-4.3-4.3 1.4-1.4 4.3 4.3V14h2z" /></svg>;
 
 /** The figures a post can hold. They stand complete on the page; when motion is allowed, BlogPost builds each one as it scrolls into view. */
@@ -49,6 +69,7 @@ export function Figure({ kind, cap, b, onZoom }: { kind: Kind; cap: string; b: B
           <b>EASE</b><div className="bl-track"><i className="bl-dot is-red" /></div>
         </div>
       )}
+      {kind === 'scores' && <Scores />}
       {kind === 'compare' && (
         <div className="bl-ba" dir="ltr" style={{ '--x': '50%' } as CSSProperties}>
           <div className="bl-ba__frames" dangerouslySetInnerHTML={{ __html: FRAMES }} />

@@ -26,6 +26,7 @@ export interface BlogCopy {
   sticker: { make: string; title: string; style: string; format: string; styles: [string, string, string, string]; formats: [string, string, string]; drawing: string; ready: string; copy: string; copied: string; blocked: string; close: string; sign: string };
   zoom: { open: string; openCover: string; label: string; zoomIn: string; zoomOut: string; fit: string; close: string };
   compare: { before: string; after: string; label: string };
+  code: { copy: string; copied: string; label: string };
 }
 
 export const blogCopy: Record<Lang, BlogCopy> = {
@@ -53,6 +54,7 @@ export const blogCopy: Record<Lang, BlogCopy> = {
     sticker: { make: 'Copy as sticker', title: 'Sticker', style: 'Style', format: 'Format', styles: ['Paper note', 'Red print', 'Reel caption', 'Sticker title'], formats: ['Square', 'Post 4:5', 'Story 9:16'], drawing: 'Drawing your sticker…', ready: 'Here is your sticker.', copy: 'Copy image', copied: 'Copied. Paste it into a story or a DM.', blocked: 'This browser does not allow copying images. Right-click or long-press the sticker to save it.', close: 'Close', sign: 'KAMYAR KAZEMI · BLOG' },
     zoom: { open: 'Open full size', openCover: 'Open the cover full size', label: 'Full size view', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit', close: 'Close' },
     compare: { before: 'BEFORE', after: 'AFTER', label: 'Compare before and after' },
+    code: { copy: 'Copy', copied: 'Copied', label: 'Code' },
   },
   fa: {
     meta: { title: 'بلاگ: ادیت ویدیو، موشن و سایت | کامیار کاظمی', description: 'نوشته‌های کامیار کاظمی درباره‌ی ادیت ویدیو، موشن دیزاین، ساخت سایت و بازی‌ها: کار چطور انجام می‌شه، قدم به قدم.' },
@@ -78,5 +80,6 @@ export const blogCopy: Record<Lang, BlogCopy> = {
     sticker: { make: 'استیکرش کن', title: 'استیکر', style: 'سبک', format: 'اندازه', styles: ['کاغذ', 'چاپ قرمز', 'زیرنویس ریلز', 'تیتر استیکری'], formats: ['مربع', 'پست ۴:۵', 'استوری ۹:۱۶'], drawing: 'دارم استیکرت رو می‌کشم…', ready: 'استیکرت آماده‌ست.', copy: 'کپی تصویر', copied: 'کپی شد. توی استوری یا دایرکت پیست کن.', blocked: 'این مرورگر اجازه‌ی کپی تصویر نمی‌ده. روی استیکر راست‌کلیک کن یا نگه دار تا ذخیره‌ش کنی.', close: 'بستن', sign: 'KAMYAR KAZEMI · BLOG' },
     zoom: { open: 'نمایش در اندازه‌ی کامل', openCover: 'نمایش کاور در اندازه‌ی کامل', label: 'نمایش بزرگ', zoomIn: 'بزرگ‌نمایی', zoomOut: 'کوچک‌نمایی', fit: 'اندازه', close: 'بستن' },
     compare: { before: 'BEFORE', after: 'AFTER', label: 'مقایسه‌ی قبل و بعد' },
+    code: { copy: 'کپی', copied: 'کپی شد', label: 'کد' },
   },
 };

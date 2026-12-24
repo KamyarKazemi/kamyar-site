@@ -19,7 +19,9 @@ Every post is a file in `posts/`, written in the same typed style as the rest of
      - `{ h: '…' }` is a heading; `{ h: '…', sub: true }` is a smaller one under it.
      - `{ list: ['…', '…'] }` is a list; add `ordered: true` to number it.
      - `{ img: '/blog/…webp', alt: '…', width: 1600, height: 900, cap: '…' }` is a picture. Put the file in `public/blog/`.
-     - `{ fig: 'timeline' | 'ease' | 'compare', cap: '…' }` is a drawn figure that builds itself as it is reached.
+     - `{ video: '/blog/…mp4', poster: '/blog/…webp', alt: '…', width: 800, height: 450, cap: '…' }` is a silent recording.
+     - `{ code: '…', file: 'name.gd' }` is code, with a copy button.
+     - `{ fig: 'timeline' | 'ease' | 'compare' | 'scores', cap: '…' }` is a drawn figure that builds itself as it is reached.
    - `translation`: the slug of the same post in the other language, once it exists. That links the two for Google.
    - `reel`: the Instagram reel or YouTube video the post goes with (optional).
 3. Add it to the list in `index.ts`.

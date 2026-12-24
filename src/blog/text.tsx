@@ -10,12 +10,13 @@ const Pen = () => (
 
 const INLINE = /(\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/;
 
-/** A post's text: *key phrases* carry the pen, [words](address) are links. */
+/** A post's text: *key phrases* carry the pen, [words](address) are links (to a file of the site: a download). */
 export function Rich({ text }: { text: string }): ReactNode {
   return text.split(INLINE).map((part, i) => {
     const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (link) {
       const [, label, to] = link as unknown as [string, string, string];
+      if (/^\/.*\.\w+$/.test(to)) return <a key={i} className="bl-a" href={to} download>{label}</a>;
       return to.startsWith('/')
         ? <PageLink key={i} className="bl-a" to={to}>{label}</PageLink>
         : <a key={i} className="bl-a" href={to} target="_blank" rel="noreferrer">{label}</a>;

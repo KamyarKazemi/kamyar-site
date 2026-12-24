@@ -82,6 +82,32 @@
 .bl-note { position: relative; padding: 14px 14px 12px; background: #fffdf6; font-size: 15px; line-height: 1.6; rotate: 2deg; box-shadow: 3px 4px 0 rgb(24 22 20 / .3); border-top: 7px solid var(--red); }
 .bl-note .typed { display: block; color: var(--red); margin-bottom: 4px; font-size: 13px; }
 
+/* code and recordings */
+.bl-shot video { display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: 6px 8px 0 var(--red); background: var(--ink); }
+.bl-code { min-width: 0; margin: 6px 0 14px; background: #262422; color: var(--paper); box-shadow: 6px 8px 0 var(--red); }
+.bl-code__bar { display: flex; justify-content: space-between; align-items: center; padding-inline-start: 16px; border-bottom: 1px solid #4a4642; font: 700 12px var(--typed); color: #cfcac0; }
+.bl-code__bar button { min-width: 72px; min-height: 44px; padding: 0 16px; color: var(--paper); font: 700 12px var(--typed); }
+.bl-code__bar button:hover { background: var(--red); }
+.bl-code pre { margin: 0; padding: 16px; overflow-x: auto; tab-size: 4; font: 700 14px / 1.65 var(--typed); }
+.bl-code code { font: inherit; }
+.bl-code i { font-style: normal; }
+.bl-code .is-note { color: #aaa49a; }
+.bl-code .is-text { color: #f2c9a0; }
+.bl-code .is-word { color: #ff8b7e; }
+.bl-scores { display: block; width: 100%; height: auto; margin-top: 34px; }
+.bl-scores text { font: 700 12px var(--typed); fill: #cfcac0; }
+.bl-scores .name { font-size: 14px; fill: var(--paper); }
+.bl-scores path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.bl-scores .grid { stroke: #3f3b38; stroke-width: 1; }
+.bl-scores .mark { stroke: #cfcac0; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.bl-scores .rest { stroke: #77716a; stroke-width: 1.5; }
+.bl-scores .on { stroke: var(--paper); stroke-width: 2.5; }
+.bl-scores .hot { stroke: #ff4a3f; stroke-width: 4; }
+
+/* code may use the margin too: its lines are longer than the text's */
+.bl-row > .bl-code { grid-column: 1 / -1; }
+@media (max-width: 600px) { .bl-scores text { font-size: 22px; } .bl-scores .name { font-size: 24px; } }
+
 /* figures, built as they come into view */
 .bl-fig { position: relative; margin: 10px 0 28px; padding: 16px; background: #262422; color: var(--paper); box-shadow: 6px 8px 0 var(--red); }
 .bl-fig figcaption { margin-top: 10px; font: 700 12px / 1.6 var(--typed); color: #cfcac0; }

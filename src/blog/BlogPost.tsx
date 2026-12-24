@@ -13,6 +13,7 @@ import { landed } from '../lib/landing';
 import { tearTitles } from '../timelines/tear';
 import { BlogTop, dateOf } from './BlogTop';
 import { Sticker, Zoom } from './Dialogs';
+import { Code } from './Code';
 import { Figure } from './Figures';
 import { PageLink } from './PageLink';
 import type { StickerFormat, StickerStyle } from './sticker';
@@ -75,6 +76,13 @@ function Body({ post, b, onZoom }: { post: Post; b: BlogCopy; onZoom: (el: Eleme
             {x.cap ? <figcaption>{x.cap}</figcaption> : null}
           </figure>
         )
+        : 'video' in x ? (
+          <figure className="bl-shot">
+            <video src={x.video} poster={x.poster} aria-label={x.alt} width={x.width} height={x.height} controls muted loop playsInline preload="none" />
+            {x.cap ? <figcaption>{x.cap}</figcaption> : null}
+          </figure>
+        )
+        : 'code' in x ? <Code text={x.code} file={x.file} b={b} />
         : <Figure kind={x.fig} cap={x.cap} b={b} onZoom={onZoom} />}
     </div>
   ));
@@ -148,7 +156,7 @@ function Reader({ post }: { post: Post }) {
           gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 0.5, scrollTrigger: { ...on, start: 'top 95%', end: 'bottom 5%', toggleActions: 'play pause resume pause', invalidateOnRefresh: true } })
             .fromTo(lin!, { x: 0 }, { x: run, duration: 1.8, ease: 'none' }, 0)
             .fromTo(eas!, { x: 0 }, { x: run, duration: 1.8, ease: 'power3.inOut' }, 0);
-        } else {
+        } else if (fig.dataset.fig === 'compare') {
           const ba = fig.querySelector<HTMLElement>('.bl-ba'), input = ba?.querySelector('input');
           if (!ba || !input || !below(fig)) continue;
           const at = { x: 92 }, set = () => { input.value = String(at.x); ba.style.setProperty('--x', `${at.x}%`); };
