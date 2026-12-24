@@ -9,7 +9,7 @@
 .cs-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; height: var(--head); padding-inline: var(--gutter); background: #d2d1cc var(--wall) 0 0 / 1024px; border-bottom: 1px solid var(--ink); }
 .cs-top__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); background: var(--paper); font-weight: 800; font-size: 15px; text-decoration: none; }
 .cs-top__back:hover { background: var(--ink); color: var(--paper); }
-.cs-top__kicker { margin-inline-start: auto; align-self: center; }
+.cs-top .cs-top__kicker { margin-inline-start: auto; align-self: center; }
 .cs-top__lang { margin-inline-start: 0; }
 
 .cs-main { width: min(1180px, 100%); margin: 0 auto; padding: 56px var(--gutter) 120px; display: flex; flex-direction: column; gap: clamp(80px, 10vw, 130px); }
@@ -130,7 +130,7 @@
 /* a phone: everything in one column, the four numbers in a two by two */
 @media (max-width: 860px) {
   /* a phone's bar: the way back as a plain link, and the language switch; the page ends with its own way to get in touch */
-  .cs-top__kicker, .cs-top__cta { display: none; }
+  .cs-top .cs-top__kicker, .cs-top__cta { display: none; }
   .cs-top__lang { margin-inline-start: auto; }
   .cs-facts, .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-facts > div, .cs-stats > div { padding-inline: 0 14px; border-bottom: 1px solid var(--ink); }
