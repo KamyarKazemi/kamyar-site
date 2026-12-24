@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from 'react';
-import type { Post } from '../content/blog';
 import { PageLink } from './PageLink';
 
 /** The red pen under a key phrase. It stands drawn; with motion allowed, BlogPost draws it as the phrase is reached. */
@@ -25,10 +24,3 @@ export function Rich({ text }: { text: string }): ReactNode {
     return <Fragment key={i}>{part}</Fragment>;
   });
 }
-
-/** How long a post takes to read, at 220 words a minute. */
-export const minutes = (post: Pick<Post, 'blocks'>): number => Math.max(1, Math.round(wordCount(post) / 220));
-
-export const wordCount = (post: Pick<Post, 'blocks'>): number =>
-  post.blocks.map((b) => ('p' in b ? b.p : 'h' in b ? b.h : 'list' in b ? b.list.join(' ') : '')).join(' ')
-    .replace(/\]\([^)\s]+\)/g, '').split(/\s+/).filter(Boolean).length;

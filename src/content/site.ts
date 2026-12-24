@@ -54,6 +54,7 @@ export const links = {
   dm: 'https://t.me/Kazemi_Kamyar',
   telegram: 'https://t.me/Kazemi_Kamyar',
   telegramName: '@Kazemi_Kamyar',
+  youtube: 'https://www.youtube.com/@KamyarKazemii',
   github: 'https://github.com/KamyarKazemi',
   githubName: 'KamyarKazemi',
   email: 'kamiyarkazemii@gmail.com',
@@ -71,7 +72,7 @@ const media = {
 
 export const copy: Record<Lang, Copy> = {
   fa: {
-    meta: { title: 'کامیار کاظمی | فرانت‌اند، ادیت و موشن', description: 'کامیار کاظمی، فرانت‌اند دولوپر، ادیتور و موشن دیزاینر. سایت و اپ، ادیت ریلز و موشن گرافیک.' },
+    meta: { title: 'کامیار کاظمی | ادیت ریلز، موشن گرافیک و طراحی سایت', description: 'ادیت ریلز و ویدیو، موشن گرافیک و کاور، طراحی سایت و فروشگاه آنلاین. نمونه‌کارها رو ببین و مستقیم تو تلگرام به خودم پیام بده.' },
     name: 'کامیار',
     fullName: 'کامیار کاظمی',
     nav: [
@@ -139,7 +140,7 @@ export const copy: Record<Lang, Copy> = {
     sound: { off: 'بی‌صدا کن', on: 'صدا رو روشن کن' },
   },
   en: {
-    meta: { title: 'Kamyar Kazemi | Frontend, editing and motion', description: 'Kamyar Kazemi, frontend developer, editor and motion designer. Websites and apps, reels and motion graphics.' },
+    meta: { title: 'Kamyar Kazemi | Video Editor, Motion Designer, Web Developer', description: 'I edit reels and videos, design motion graphics and covers, and build websites and online stores. See the work, then message me directly on Telegram.' },
     name: 'Kamyar',
     fullName: 'Kamyar Kazemi',
     nav: [

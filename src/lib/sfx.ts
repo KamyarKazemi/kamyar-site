@@ -26,10 +26,17 @@ export function primeSfx(): void {
   out = ctx.createGain();
   out.gain.value = off ? 0 : 0.7;
   out.connect(ctx.destination);
-  for (const name of ALL) {
-    void fetch(`/sfx/${name}.mp3`).then((r) => r.arrayBuffer()).then((b) => ctx!.decodeAudioData(b)).then((buf) => bank.set(name, buf)).catch(() => {});
-  }
-  const wake = () => { woken = true; void ctx?.resume(); };
+  // nothing can be heard before the first press, so the recordings wait until the page itself has loaded, or for that press
+  let asked = false;
+  const load = () => {
+    if (asked) return;
+    asked = true;
+    for (const name of ALL) {
+      void fetch(`/sfx/${name}.mp3`).then((r) => r.arrayBuffer()).then((b) => ctx!.decodeAudioData(b)).then((buf) => bank.set(name, buf)).catch(() => {});
+    }
+  };
+  if (document.readyState === 'complete') load(); else addEventListener('load', () => setTimeout(load, 1500), { once: true });
+  const wake = () => { woken = true; load(); void ctx?.resume(); };
   for (const type of ['pointerdown', 'keydown', 'touchend'] as const) addEventListener(type, wake, { capture: true, passive: true });
 }
 

@@ -16,7 +16,8 @@ import { Sticker, Zoom } from './Dialogs';
 import { Figure } from './Figures';
 import { PageLink } from './PageLink';
 import type { StickerFormat, StickerStyle } from './sticker';
-import { minutes, Rich } from './text';
+import { Rich } from './text';
+import { minutes } from './words';
 import '../styles/case.css';
 import './blog.css';
 

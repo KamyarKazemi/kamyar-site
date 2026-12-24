@@ -2,8 +2,10 @@ import type { Lang } from '../site';
 import { easingForEditors } from './posts/easing-for-editors';
 import { gamingStoryEdit } from './posts/gaming-story-edit';
 import { oneReelADay } from './posts/one-reel-a-day';
+import { blogPath } from './path';
 import type { Post } from './types';
 
+export { blogPath } from './path';
 export type { Block, Figure, Post } from './types';
 
 /** Every post, in both languages. A new post is a new file in posts/, added here. */
@@ -23,6 +25,4 @@ export const translationOf = (post: Post): Post | undefined => {
   return other && !other.draft ? other : undefined;
 };
 
-/** The blog's own addresses. */
-export const blogPath = (lang: Lang): string => (lang === 'en' ? '/en/blog' : '/blog');
 export const postPath = (post: Pick<Post, 'lang' | 'slug'>): string => `${blogPath(post.lang)}/${post.slug}`;

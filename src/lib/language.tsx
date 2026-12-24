@@ -32,9 +32,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    document.title = t.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
-  }, [lang, t]);
+  }, [lang]);
 
   // a torn red sheet is pulled across the screen; the address changes while it covers the page, and the sheet carries on off the other side
   // `covered`: the page has already changed under it (a back or forward gesture), so the sheet starts over it and only pulls away

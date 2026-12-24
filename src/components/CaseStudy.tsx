@@ -1,9 +1,10 @@
-import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { atarinaji, daily } from '../content/atarinaji';
 import { links } from '../content/site';
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { pathFor, useLanguage } from '../lib/language';
+import { landed } from '../lib/landing';
 import { stepped } from '../lib/paper';
 import { StickerTitle } from './StickerTitle';
 import '../styles/case.css';
@@ -27,27 +28,24 @@ export function CaseStudy() {
   const c = atarinaji[lang], rtl = lang === 'fa';
   const root = useRef<HTMLDivElement>(null);
 
-  // the page's own title and description; the language provider sets the site's first, so this runs after it
-  useEffect(() => {
-    document.title = c.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', c.meta.description);
-  }, [c]);
   // the page opens at its top, at once: the site scrolls smoothly, which here would glide up from where the home page was
-  useEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, []);
+  // a visitor who landed here is already reading the pre-rendered page: it neither jumps nor is hidden to be brought in
+  const [arrived] = useState(landed);
+  useEffect(() => { if (!arrived) scrollTo({ top: 0, behavior: 'instant' }); }, [arrived]);
 
   // the same stop-motion as the home page: things rise in as they come into view, the chart's line draws itself
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
-      const items = gsap.utils.toArray<HTMLElement>('.cs-rise');
-      gsap.set(items, { autoAlpha: 0, y: 22 });
-      ScrollTrigger.batch(items, {
+      const items = arrived ? [] : gsap.utils.toArray<HTMLElement>('.cs-rise');
+      if (items.length) gsap.set(items, { autoAlpha: 0, y: 22 });
+      if (items.length) ScrollTrigger.batch(items, {
         start: 'top 92%',
         once: true,
         onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: stepped('power3.out', 6), overwrite: true }),
       });
       const pen = root.current?.querySelector<SVGPathElement>('.cs-chart__line');
-      if (pen) gsap.fromTo(pen, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: pen, start: 'top 80%', once: true } });
-      gsap.from('.cs-pin', { y: -14, autoAlpha: 0, duration: 0.4, stagger: 0.08, ease: stepped('back.out(2)', 5), scrollTrigger: { trigger: '.cs-ruler', start: 'top 80%', once: true } });
+      if (pen && !arrived) gsap.fromTo(pen, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: pen, start: 'top 80%', once: true } });
+      if (!arrived) gsap.from('.cs-pin', { y: -14, autoAlpha: 0, duration: 0.4, stagger: 0.08, ease: stepped('back.out(2)', 5), scrollTrigger: { trigger: '.cs-ruler', start: 'top 80%', once: true } });
     });
   }, { scope: root, dependencies: [lang], revertOnUpdate: true });
 

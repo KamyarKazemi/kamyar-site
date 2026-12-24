@@ -8,11 +8,10 @@ import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { pathFor, useLanguage } from '../lib/language';
 import { stepped } from '../lib/paper';
 import { sfx } from '../lib/sfx';
-import { applyHead } from '../seo/head';
-import { blogPage } from '../seo/pages';
+import { landed } from '../lib/landing';
 import { tearTitles } from '../timelines/tear';
 import { BlogTop, dateOf } from './BlogTop';
-import { minutes } from './text';
+import { minutes } from './words';
 import '../styles/case.css';
 import './blog.css';
 
@@ -31,15 +30,17 @@ export function BlogIndex() {
   const [tag, setTag] = useState<string | null>(null);
   const list = all.filter((p) => !tag || p.tag === tag);
   const [first, ...rest] = list;
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null), filtered = useRef(false);
   const q = drafts && !import.meta.env.DEV ? '?drafts' : '';
 
-  useEffect(() => applyHead(blogPage(lang)), [lang]);
-  useEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, []);
+  const [arrived] = useState(landed);
+
+  useEffect(() => { if (!arrived) scrollTo({ top: 0, behavior: 'instant' }); }, [arrived]);
 
   const go = (to: string) => (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); turnTo(to); };
   const filter = (next: string | null) => {
     if (next === tag) return;
+    filtered.current = true;
     sfx('key', 0.5);
     if (!matchMedia(MOTION).matches) { setTag(next); return; }
     const cards = root.current?.querySelectorAll('.bl-feat, .bl-card') ?? [];
@@ -49,6 +50,7 @@ export function BlogIndex() {
 
   // the page arrives: the title is torn open, the print falls and is pinned, the cards drop onto the wall as they scroll in
   useGSAP(() => {
+    if (arrived) return;
     gsap.matchMedia().add(MOTION, () => {
       tearTitles();
       gsap.from('.bl-hero__lead', { y: 26, autoAlpha: 0, duration: 0.5, delay: 0.5, ease: stepped('power3.out', 6) });
@@ -60,6 +62,7 @@ export function BlogIndex() {
   }, { scope: root, dependencies: [lang], revertOnUpdate: true });
   // the list itself comes in again each time the filter changes
   useGSAP(() => {
+    if (arrived && tag === null && !filtered.current) return;
     gsap.matchMedia().add(MOTION, () => {
       const feat = root.current?.querySelector('.bl-feat');
       if (feat) {

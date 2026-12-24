@@ -5,7 +5,6 @@
 .bl-main { width: min(1240px, 100%); margin: 0 auto; padding: 0 var(--gutter) 40px; }
 .bl-foot { margin-top: 72px; }
 /* the case study pins its typed labels to the top of their row, which in the bar lifts the kicker to the edge; the blog keeps it centred */
-.bl-top .cs-top__kicker { align-self: center; }
 .bl [hidden] { display: none !important; }
 
 /* the shared parts: a pinned print, a chip, the buttons of the reading tools */

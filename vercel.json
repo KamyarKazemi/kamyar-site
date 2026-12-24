@@ -7,8 +7,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/intro", "destination": "/index.html" },
-    { "source": "/en/intro", "destination": "/index.html" }
+    { "source": "/intro", "destination": "/" },
+    { "source": "/en/intro", "destination": "/en" }
   ],
   "headers": [
     {
@@ -16,7 +16,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(tex|fonts|cursor|work|live|sfx)/(.*)",
+      "source": "/(tex|fonts|cursor|work|live|sfx|og)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
     },
     {

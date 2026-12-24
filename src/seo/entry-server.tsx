@@ -32,5 +32,5 @@ export function render(url: string): string {
   );
 }
 
-export { pages, SITE_URL } from './pages';
+export { missing, pages, SITE_URL } from './pages';
 export { headHtml } from './head';

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { copy, links } from '../content/site';
 import { DESK_POINTER, gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { blogName, blogPath, hasBlog } from '../content/blog/path';
 import { useLanguage } from '../lib/language';
 import { smooth } from '../lib/smooth';
 import { knock, measure, openMenu, placeInk, typeOver, untype, walkHome } from '../timelines/header';
@@ -27,7 +28,7 @@ const SoundIcon = () => (
 );
 
 export function Header() {
-  const { lang, t, toggle } = useLanguage();
+  const { lang, t, toggle, turnTo } = useLanguage();
   const other = copy[lang === 'fa' ? 'en' : 'fa'];
   const tag = (id: string) => other.nav.find((n) => n.id === id)?.label;
   const [active, setActive] = useState('');
@@ -149,12 +150,21 @@ export function Header() {
     knock(e.currentTarget, lang === 'fa', () => { before = measure(head); toggle(); });
   };
 
-  const items = (onPick?: () => void) => t.nav.map((n) => (
+  // the blog is a page of its own, not a section: no block, no tick, and the page turns over to it. It appears with its first post
+  const blogTo = blogPath(lang), blogTag = blogName[lang === 'fa' ? 'en' : 'fa'];
+  const blog = (onPick?: () => void) => (
+    <a key="blog" href={blogTo} data-walk={onPick ? undefined : 'nav-blog'}
+      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); onPick?.(); turnTo(blogTo); }}>
+      {onPick ? blogName[lang] : <><span className="head__label">{blogName[lang]}</span><span className="head__tag" data-text={`[${blogTag}]`}>[{blogTag}]<i className="head__type" aria-hidden="true" /></span></>}
+      {!onPick && <svg className="pen" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={STROKES[0]} stroke="#ce261e" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray="1 1" /></svg>}
+    </a>
+  );
+  const items = (onPick?: () => void) => [...t.nav.map((n) => (
     <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined} onClick={onPick} data-walk={onPick ? undefined : `nav-${n.id}`}>
       {onPick ? n.label : <><span className="head__label">{n.label}</span><span className="head__tag" data-text={`[${tag(n.id)}]`}>[{tag(n.id)}]<i className="head__type" aria-hidden="true" /></span></>}
       {!onPick && <svg className="pen" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={STROKES[0]} stroke="#ce261e" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray="1 1" /></svg>}
     </a>
-  ));
+  )), ...(hasBlog(lang) ? [blog(onPick)] : [])];
 
   const hush = () => { setSfxOff(!quiet); if (quiet) sfx('tap', 0.5); };
   return (
