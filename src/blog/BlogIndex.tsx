@@ -23,7 +23,7 @@ const tongue = (p: Post) => ({ lang: p.lang, dir: p.lang === 'fa' ? 'rtl' : 'ltr
 
 /** The blog, at /blog and /en/blog: a wall of pinned prints, the newest one large. */
 export function BlogIndex() {
-  const { lang, turnTo } = useLanguage();
+  const { lang, t, turnTo } = useLanguage();
   const { search } = useLocation();
   const b = blogCopy[lang];
   const drafts = import.meta.env.DEV || new URLSearchParams(search).has('drafts');
@@ -95,7 +95,7 @@ export function BlogIndex() {
             <p className="bl-hero__lead">{b.lead}</p>
             <i className="bl-route" aria-hidden="true" />
           </div>
-          <span className="bl-print bl-print--me"><i className="bl-pin" aria-hidden="true" /><img src="/live/me.webp" alt="" width="540" height="868" decoding="async" /></span>
+          <span className="bl-print bl-print--me"><i className="bl-pin" aria-hidden="true" /><img src="/blog/kamyar.webp" alt={t.fullName} width="880" height="880" decoding="async" /></span>
         </section>
 
         {all.length === 0 ? (
