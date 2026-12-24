@@ -4,16 +4,17 @@ import type { Post } from '../types';
 // The numbers are from the NPC Minds repository, its tests and the voiceover of the NPC Minds video.
 const at = '/blog/godot-npc-ai';
 const repo = 'https://github.com/KamyarKazemi/npc-minds';
+const video = 'https://www.youtube.com/watch?v=3dc9WOKcGBA';
 
 export const godotNpcAi: Post = {
   slug: 'godot-npc-ai',
   lang: 'en',
-  draft: true,
   title: 'Godot NPC AI that remembers and gossips, without an LLM',
   description: 'Build Godot 4 NPCs that see, remember, forget, decide and gossip, in plain GDScript with no AI model. Tested code to paste, and a free add-on.',
   tag: 'Games',
   date: '2026-12-24',
   cover: { src: `${at}/cover.webp`, alt: 'A dark crowd of paper figures with glowing red eyes, under the words: they know.', width: 1280, height: 720 },
+  reel: video,
   blocks: [
     { p: 'Tariq steals a loaf of bread. The Baker gets in his face. So Tariq walks over to his friend Leila and tells her *the Baker picked a fight with him*. He leaves out the bread. She wasn’t there, she likes him, and she believes it.' },
     { p: 'I didn’t write that scene. I set up two things: the theft, and that Leila is his friend. The rest came out of NPC Minds, my free add-on for Godot 4. This is one recorded run, picked because the story comes out clean. In others the news takes another route, or never gets round.' },
@@ -159,7 +160,7 @@ func _physics_process(delta: float) -> void:
     { p: 'This is the mind, not the body. Walking, animation and the lines they say are up to you.' },
 
     { h: 'What the full add-on does on top' },
-    { p: `[NPC Minds](${repo}) is the same five steps, taken further. It is free under the MIT licence, so you can use it in anything, including a paid game.` },
+    { p: `[NPC Minds](${repo}) is the same five steps, taken further. It is free under the MIT licence, so you can use it in anything, including a paid game. How it works and how it got made is in [my video about it](${video}).` },
     { list: [
       'Seven personality numbers instead of three, and four feelings: affinity, trust, respect and fear.',
       'NPCs hear things they can’t see, walk around, stop, and talk in groups of up to four.',
