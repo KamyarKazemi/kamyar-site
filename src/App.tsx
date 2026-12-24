@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { BlogLink } from './blog/BlogLink';
 import { Header } from './components/Header';
 import { About, Contact, Hero, RouteLink, Services, Terms } from './components/Sections';
 import { Work } from './components/Work';
@@ -94,7 +93,6 @@ export function App() {
       </main>
       <footer className="foot">
         <span>{t.fullName}</span>
-        <BlogLink />
         <a className="typed" href={links.instagram} target="_blank" rel="noreferrer">{links.handle}</a>
       </footer>
     </div>

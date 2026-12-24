@@ -221,7 +221,7 @@ a { color: inherit; transition: color .15s; }
 @media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
 
 /* the work: prints hung side by side, in ink until one is pulled off the wall */
-.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 26px); padding-top: 24px; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 26px); padding-top: 24px; }
 .card { --f: 0; position: relative; }
 .card__btn { position: relative; display: block; width: 100%; text-align: start; cursor: url('/cursor/scissors.svg') 4 18, zoom-in; }
 .print__img { position: relative; display: block; padding: 8px; background: var(--paper); box-shadow: 8px 10px 0 var(--red), 0 12px 20px rgb(0 0 0 / .22); outline: 2px dashed transparent; outline-offset: 6px; transition: outline-color .2s ease; }
@@ -340,7 +340,7 @@ a { color: inherit; transition: color .15s; }
   .head__lang span { width: 32px; min-height: 34px; }
   .sec__head { margin-bottom: 28px; }
   .note { font-size: 13px; }
-  /* five prints in two columns: the last one hangs centred under the others instead of off to one side */
+  /* an odd number of prints in two columns: the last one hangs centred under the others instead of off to one side */
   .strip > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 12px) / 2); }
   /* every link is a full-size tap */
   .channels a { display: block; padding-block: 12px; }

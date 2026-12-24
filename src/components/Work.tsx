@@ -6,7 +6,7 @@ import { smooth } from '../lib/smooth';
 import { SectionHead } from './Sections';
 import { sfx } from '../lib/sfx';
 
-const REST = [-1.2, 0.9, -0.6, 1.1, -0.9];
+const REST = [-1.2, 0.9, -0.6, 1.1];
 /** the height kept for the caption bar under a print: on a phone it is a bottom sheet, the name over three buttons */
 const bar = () => (innerWidth <= 720 ? 150 : 92);
 /** the paper border around a print in the focus view, both sides together */

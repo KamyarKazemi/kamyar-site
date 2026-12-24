@@ -75,7 +75,7 @@ for (const lang of ['fa', 'en']) {
     await p.waitForTimeout(120); await shot(p, 'focus-1-lift');
     await p.waitForTimeout(260); await shot(p, 'focus-2-fly');
     const bumped = await p.evaluate(() => [...document.querySelectorAll('.card:not(:nth-child(2)) .card__btn')].filter((b) => { const m = new DOMMatrix(getComputedStyle(b).transform); return Math.abs(m.e) > 1 || Math.abs(m.f) > 1 || Math.abs(m.a - 1) > 0.01; }).length);
-    ok(`the other prints take the bump (${bumped} of 4)`, bumped >= 3);
+    ok(`the other prints take the bump (${bumped} of 3)`, bumped >= 2);
     await p.waitForTimeout(1100); await shot(p, 'focus-3-landed');
     let fl = await flown();
     ok('pulled off the wall into a focus view', await p.evaluate(() => document.querySelector('.focus').open));
@@ -88,11 +88,11 @@ for (const lang of ['fa', 'en']) {
     await p.waitForTimeout(900); await shot(p, 'swap-3-landed');
     await p.click('.focus__btns button:nth-child(2)'); await p.waitForTimeout(1300);
     fl = await flown();
-    ok(`next twice brings out the toolbox grid at 3:4 (${(await p.textContent('.focus__name strong'))}, ${(fl.w / fl.h).toFixed(3)})`, Math.abs(fl.w / fl.h - 3 / 4) < 0.012 && fl.f === 7);
+    ok(`next twice brings out Okala at 4:5 (${(await p.textContent('.focus__name strong'))}, ${(fl.w / fl.h).toFixed(3)})`, Math.abs(fl.w / fl.h - 4 / 5) < 0.012 && fl.f === 7);
     ok(`after a swap the print sits centred (${fl.cx.toFixed(0)}) with the old one gone`, Math.abs(fl.cx - 720) < 3 && (await p.evaluate(() => document.querySelectorAll('.focus__ghost').length)) === 0);
     await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(1300);
     fl = await flown();
-    ok(`an arrow key brings out Okala at 4:5 (${(fl.w / fl.h).toFixed(3)})`, Math.abs(fl.w / fl.h - 4 / 5) < 0.012);
+    ok(`an arrow key brings out its neighbour at 9:16 (${(fl.w / fl.h).toFixed(3)})`, Math.abs(fl.w / fl.h - 9 / 16) < 0.012);
     const before = await p.textContent('.focus__name strong');
     for (let k = 0; k < 3; k++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(70); }
     await p.waitForTimeout(1400);
@@ -101,7 +101,7 @@ for (const lang of ['fa', 'en']) {
     ok(`three quick presses riffle three prints back (${before} → ${await p.textContent('.focus__name strong')}, ${riffle.ghosts} ghosts, ${riffle.out} slot empty)`, (await p.textContent('.focus__name strong')) !== before && riffle.ghosts === 0 && riffle.out === 1 && fl.f === 7 && Math.abs(fl.cx - 720) < 3);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300); await shot(p, 'focus-4-home');
     await p.waitForTimeout(900);
-    ok('Escape flies it home and closes the view', await p.evaluate(() => !document.querySelector('.focus').open && getComputedStyle(document.querySelector('.card:nth-child(5) .card__btn')).visibility === 'visible'));
+    ok('Escape flies it home and closes the view', await p.evaluate(() => !document.querySelector('.focus').open && getComputedStyle(document.querySelector('.card:nth-child(2) .card__btn')).visibility === 'visible'));
     await p.click('.card:nth-child(1) .card__btn'); await p.waitForTimeout(1300);
     await p.mouse.click(60, 450); await p.waitForTimeout(1200);
     ok('clicking outside the print closes it too', await p.evaluate(() => !document.querySelector('.focus').open));
@@ -173,7 +173,7 @@ for (const lang of ['fa', 'en']) {
   await p.locator('.card:nth-child(4) .card__btn').tap(); await p.waitForTimeout(1500);
   await p.screenshot({ path: 'shots/motion/phone-focus.png' });
   const r = await p.evaluate(() => { const b = document.querySelector('.focus__print').getBoundingClientRect(), bar = document.querySelector('.focus__bar').getBoundingClientRect(); return { w: b.width - 20, h: b.height - 20, left: b.left, right: b.right, top: b.top, barBottom: bar.bottom }; });
-  ok(`phone: it opens at its real shape inside the screen (${(r.w / r.h).toFixed(3)}, ${r.left.toFixed(0)}–${r.right.toFixed(0)}, bar ends ${r.barBottom.toFixed(0)})`, Math.abs(r.w / r.h - 3 / 4) < 0.012 && r.left >= 0 && r.right <= 390 && r.barBottom <= 844);
+  ok(`phone: it opens at its real shape inside the screen (${(r.w / r.h).toFixed(3)}, ${r.left.toFixed(0)}–${r.right.toFixed(0)}, bar ends ${r.barBottom.toFixed(0)})`, Math.abs(r.w / r.h - 4 / 5) < 0.012 && r.left >= 0 && r.right <= 390 && r.barBottom <= 844);
   const keys = await p.evaluate(() => [...document.querySelectorAll('.focus__btns .btn')].map((e) => { const k = e.getBoundingClientRect(); return k.height >= 44 && k.left >= 0 && k.right <= innerWidth && k.bottom <= innerHeight; }));
   ok('phone: back, close and next are full-size taps inside the screen', keys.length === 3 && keys.every(Boolean));
   // a swipe the way the arrow keys go brings out the next print

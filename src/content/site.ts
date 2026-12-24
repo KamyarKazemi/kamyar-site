@@ -66,7 +66,6 @@ const media = {
   intro: { id: 'intro', image: '/work/intro.webp', video: '/work/intro.mp4', ratio: 9 / 16 },
   cafe: { id: 'cafe', image: '/work/cafe.webp', ratio: 9 / 16 },
   niloofar: { id: 'niloofar', image: '/work/niloofar.webp', ratio: 9 / 16 },
-  toolbox: { id: 'toolbox', image: '/work/toolbox.webp', ratio: 3 / 4 },
   okala: { id: 'okala', image: '/work/okala.webp', ratio: 4 / 5 },
 };
 
@@ -121,7 +120,6 @@ export const copy: Record<Lang, Copy> = {
         { ...media.intro, title: 'ویدیوی معرفی', kind: 'ریلز', alt: 'کاور ویدیوی معرفی کامیار' },
         { ...media.cafe, title: 'لاته دارچین', kind: 'پوستر', alt: 'پوستر لاته دارچین' },
         { ...media.niloofar, title: 'سرم آبرسان', kind: 'پوستر', alt: 'پوستر سرم آبرسان' },
-        { ...media.toolbox, title: 'جعبه‌ابزار', kind: 'گرید نه‌تایی', alt: 'گرید نه‌تایی جعبه‌ابزار' },
         { ...media.okala, title: 'اوکالا', kind: 'کانسپت اپ', alt: 'پوستر کانسپت اپ اوکالا' },
       ],
       caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'عطاری ناجی', teaser: 'فروشگاهی که بدون دستمزد ساختم، در ازای ۴۰٪ سود هر فروش آنلاین.', go: 'بخون' },
@@ -190,7 +188,6 @@ export const copy: Record<Lang, Copy> = {
         { ...media.intro, title: 'Intro film', kind: 'Reel', alt: 'Cover of the intro film' },
         { ...media.cafe, title: 'Cinnamon latte', kind: 'Poster', alt: 'Cinnamon latte poster' },
         { ...media.niloofar, title: 'Hydrating serum', kind: 'Poster', alt: 'Hydrating serum poster' },
-        { ...media.toolbox, title: 'Toolbox', kind: 'Nine-post grid', alt: 'Toolbox nine-post grid' },
         { ...media.okala, title: 'Okala', kind: 'App concept', alt: 'Okala app concept poster' },
       ],
       caseStudy: { note: 'CASE STUDY · 01 · WORDPRESS', title: 'Atarinaji', teaser: 'A store I built for no fee, in exchange for 40% of the profit on every online sale.', go: 'Read it' },
